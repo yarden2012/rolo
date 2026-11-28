@@ -4,8 +4,8 @@ A one-page download site for everything in `mc-mods/` and `texture-packs/`:
 Lunge Counter, Mode Switcher and the Rolo PvP Pack. It has a numbered index (press 1, 2 or 3),
 a "which Minecraft version do you play?" filter, and install steps.
 
-It's plain static files with no build step: `index.html` plus the pack preview in `images/`.
-Open `index.html` in a browser to preview it.
+It's a single static file, `index.html`, with no build step and no images.
+Open it in a browser to preview it.
 
 ## Putting it online
 

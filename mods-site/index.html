@@ -124,10 +124,10 @@ h1{font-family:var(--display); font-size:clamp(46px,8.4vw,92px); line-height:.95
 /* ---------- Items ---------- */
 .items{padding-block:8px}
 .item{display:grid; gap:30px; padding-block:64px; border-top:1px solid var(--rule)}
-.item :is(.shot, .item-cols, .versions, .pitch){transition:opacity .2s}
+.item :is(.item-cols, .versions, .pitch){transition:opacity .2s}
 .item:first-child{border-top:0}
 .item:focus{outline:none}
-.item.is-off :is(.shot, .item-cols, .versions, .pitch){opacity:.4}
+.item.is-off :is(.item-cols, .versions, .pitch){opacity:.4}
 .item.is-off h2{color:var(--muted)}
 .item-head{display:grid; gap:12px; max-width:64ch}
 .kind{font-family:var(--mono); font-size:12.5px; letter-spacing:.07em; text-transform:uppercase; color:var(--muted)}
@@ -138,10 +138,6 @@ h2{font-family:var(--display); font-size:clamp(34px,5vw,50px); line-height:1.02}
 .versions .also{border:0; background:none; padding:0 2px; font-family:var(--body); color:var(--muted)}
 .off-note{font-family:var(--mono); font-size:14px; color:var(--ink); border-left:3px solid var(--rule-strong); padding-left:10px}
 
-.shot{display:grid; gap:8px; align-content:start; min-width:0}
-.shot img{display:block; width:100%; height:auto; image-rendering:pixelated; border:1px solid var(--rule-strong)}
-.shot img{max-width:782px}
-figcaption{font-size:14px; color:var(--muted)}
 
 .item-cols{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:32px 56px; align-items:start}
 .what{display:grid; gap:14px; min-width:0}
@@ -371,10 +367,6 @@ tbody tr:last-child td{border-bottom:0}
       <p class="off-note" hidden></p>
     </div>
 
-    <figure class="shot">
-      <img src="images/rolo-pvp-pack.png" width="782" height="240" alt="The pack's HUD: silver Y-shaped armor icons, flat red hearts, orange drumsticks with golden bones, a dark green XP bar and a dark hotbar with a cyan selected slot">
-      <figcaption>Every HUD sprite the pack replaces.</figcaption>
-    </figure>
 
     <div class="item-cols">
       <div class="what">
