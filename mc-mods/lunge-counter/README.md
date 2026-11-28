@@ -1,7 +1,8 @@
 # Lunge Counter
 
-A client-side Fabric mod for Minecraft Java Edition **26.1.2** that tells you how many
-spear **lunges** you can still do with the hunger you have left.
+A client-side Fabric mod for Minecraft Java Edition **26.3** and **26.1.2** that tells you
+how many spear **lunges** you can still do with the hunger you have left. The same jar works
+on both versions.
 
 ![Lunge counter above the hunger bar: 7 lunges, 2 lunges, 0 lunges](preview.png)
 
@@ -41,10 +42,12 @@ regeneration also use up hunger, so the number drops faster while you do those.
 
 ## Installing
 
-1. Install the [Fabric Loader](https://fabricmc.net/use/) (0.20.1 or newer) for Minecraft 26.1.2.
+1. Install the [Fabric Loader](https://fabricmc.net/use/) (0.20.1 or newer) for Minecraft 26.3
+   or 26.1.2.
 2. Drop these into your `mods` folder:
-   - [Fabric API](https://modrinth.com/mod/fabric-api) (`0.155.x+26.1.2`)
-   - `lunge-counter-1.0.0.jar` (from `dist/` or the build output)
+   - [Fabric API](https://modrinth.com/mod/fabric-api) for your Minecraft version
+     (`0.167.x+26.3` or `0.155.x+26.1.2`)
+   - `lunge-counter-1.1.0.jar` (from `dist/` or the build output)
 
 It's client-only, so you can use it on any server.
 
@@ -56,24 +59,32 @@ Requires **Java 25**. From this directory:
 ./gradlew build
 ```
 
-The mod jar ends up in `build/libs/lunge-counter-1.0.0.jar`. `build` also runs the unit
+The mod jar ends up in `build/libs/lunge-counter-1.1.0.jar`. `build` also runs the unit
 tests for the lunge math.
 
-To check it inside the real game, run `./gradlew runClientGameTest`. It launches Minecraft,
+The build targets 26.3. The class files come out identical when compiled against 26.1.2, which is
+why one jar covers both. CI checks this on every build (see the `compat_*` versions in
+`gradle.properties`). To check it yourself:
+
+```
+./gradlew compileJava -Pminecraft_version=26.1.2 -Pfabric_api_version=0.155.3+26.1.2
+```
+
+To check it inside the real game, run `./gradlew runClientGameTest`. It launches Minecraft 26.3,
 creates a world, gives you a Lunge III iron spear, and fires real lunges until the game
 refuses. It checks that the HUD counts down to exactly zero and saves screenshots to
 `build/run/clientGameTest/screenshots/`.
 
 ## Versions used
 
-| Component     | Version          |
-| ------------- | ---------------- |
-| Minecraft     | 26.1.2           |
-| Fabric Loader | 0.20.1           |
-| Fabric API    | 0.155.3+26.1.2   |
-| Fabric Loom   | 1.19 (1.19.6)    |
-| Gradle        | 9.8.2 (wrapper)  |
-| Java          | 25               |
+| Component     | Version                                   |
+| ------------- | ----------------------------------------- |
+| Minecraft     | 26.3 (built against), 26.1.2 (also works) |
+| Fabric Loader | 0.20.1                                    |
+| Fabric API    | 0.167.0+26.3 / 0.155.3+26.1.2             |
+| Fabric Loom   | 1.19 (1.19.6)                             |
+| Gradle        | 9.8.2 (wrapper)                           |
+| Java          | 25                                        |
 
-Minecraft 26.1 ships unobfuscated, so the code uses Mojang's own names and there are no
+Minecraft 26.x ships unobfuscated, so the code uses Mojang's own names and there are no
 mappings.

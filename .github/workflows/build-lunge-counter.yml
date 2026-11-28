@@ -30,6 +30,19 @@ jobs:
           chmod +x gradlew
           ./gradlew --no-daemon build
 
+      # The jar is built against the newest Minecraft but also declares the older version.
+      # That's only safe while compiling against the older version gives the exact same classes.
+      - name: Check the jar also fits the older Minecraft version
+        working-directory: mc-mods/lunge-counter
+        run: |
+          prop() { grep "^$1=" gradle.properties | cut -d= -f2; }
+          mkdir -p "$RUNNER_TEMP/built"
+          unzip -q "build/libs/lunge-counter-$(prop mod_version).jar" '*.class' -d "$RUNNER_TEMP/built"
+          ./gradlew --no-daemon compileJava \
+            -Pminecraft_version="$(prop compat_minecraft_version)" \
+            -Pfabric_api_version="$(prop compat_fabric_api_version)"
+          diff -r "$RUNNER_TEMP/built" build/classes/java/main
+
       - name: Upload jar as workflow artifact
         uses: actions/upload-artifact@v4
         with:
