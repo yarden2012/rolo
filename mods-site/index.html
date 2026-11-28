@@ -13,27 +13,23 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Rolo Mods">
 <meta property="og:description" content="Two client-side Fabric mods and a HUD resource pack for Minecraft Java Edition.">
-<meta property="og:image" content="https://raw.githubusercontent.com/yarden2012/rolo/main/mods-site/images/lunge-counter-7.png">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 1 16 13' shape-rendering='crispEdges'><rect x='3' y='2' width='3' height='1' fill='%233B0A0A'/><rect x='9' y='2' width='3' height='1' fill='%233B0A0A'/><rect x='2' y='3' width='1' height='1' fill='%233B0A0A'/><rect x='3' y='3' width='3' height='1' fill='%23E8252B'/><rect x='6' y='3' width='1' height='1' fill='%233B0A0A'/><rect x='8' y='3' width='1' height='1' fill='%233B0A0A'/><rect x='9' y='3' width='3' height='1' fill='%23E8252B'/><rect x='12' y='3' width='1' height='1' fill='%233B0A0A'/><rect x='1' y='4' width='1' height='1' fill='%233B0A0A'/><rect x='2' y='4' width='1' height='1' fill='%23E8252B'/><rect x='3' y='4' width='2' height='1' fill='%23FF8C8C'/><rect x='5' y='4' width='2' height='1' fill='%23E8252B'/><rect x='7' y='4' width='1' height='1' fill='%233B0A0A'/><rect x='8' y='4' width='5' height='1' fill='%23E8252B'/><rect x='13' y='4' width='1' height='1' fill='%233B0A0A'/><rect x='1' y='5' width='1' height='1' fill='%233B0A0A'/><rect x='2' y='5' width='1' height='1' fill='%23E8252B'/><rect x='3' y='5' width='1' height='1' fill='%23FF8C8C'/><rect x='4' y='5' width='9' height='1' fill='%23E8252B'/><rect x='13' y='5' width='1' height='1' fill='%233B0A0A'/><rect x='1' y='6' width='1' height='1' fill='%233B0A0A'/><rect x='2' y='6' width='11' height='1' fill='%23E8252B'/><rect x='13' y='6' width='1' height='1' fill='%233B0A0A'/><rect x='2' y='7' width='1' height='1' fill='%233B0A0A'/><rect x='3' y='7' width='9' height='1' fill='%23E8252B'/><rect x='12' y='7' width='1' height='1' fill='%233B0A0A'/><rect x='3' y='8' width='1' height='1' fill='%233B0A0A'/><rect x='4' y='8' width='7' height='1' fill='%23E8252B'/><rect x='11' y='8' width='1' height='1' fill='%233B0A0A'/><rect x='4' y='9' width='1' height='1' fill='%233B0A0A'/><rect x='5' y='9' width='5' height='1' fill='%23E8252B'/><rect x='10' y='9' width='1' height='1' fill='%233B0A0A'/><rect x='5' y='10' width='1' height='1' fill='%233B0A0A'/><rect x='6' y='10' width='3' height='1' fill='%23E8252B'/><rect x='9' y='10' width='1' height='1' fill='%233B0A0A'/><rect x='6' y='11' width='1' height='1' fill='%233B0A0A'/><rect x='7' y='11' width='1' height='1' fill='%23E8252B'/><rect x='8' y='11' width='1' height='1' fill='%233B0A0A'/><rect x='7' y='12' width='1' height='1' fill='%233B0A0A'/></svg>">
 <!-- /head-only -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* Layout: a dark band opens the page with a nine-slot hotbar that indexes the items;
-   below it, one section per item (pictures, then what it does beside an install tooltip),
-   then install steps. In-game objects (hotbar, tooltip, keycap) keep their colours in both themes. */
+/* Layout: a dark band opens the page with the name, a version filter and a numbered index
+   of the items; below it, one section per item (what it does beside an install tooltip),
+   then install steps. The install tooltip keeps its in-game colours in both themes. */
 :root{
   --bg:#EDF0E8; --surface:#F8FAF5; --ink:#1A1F16; --muted:#525C4C;
   --rule:#CED5C6; --rule-strong:#AEB8A5; --accent:#2E6B1F; --focus:#1F5FB0;
 
   --band:#1F2321; --band-ink:#ECEFE8; --band-muted:#A9B0A5; --band-rule:#454B47;
-  --hotbar-bg:#2A2D2B; --hotbar-edge:#6E736F; --slot:#3A3E3B; --slot-edge:#515652;
-  --slot-sel:#8EE3FF;
+  --band-hover:#2C302E; --band-focus:#8EE3FF;
   --tip-bg:#140A1F; --tip-edge-1:#5A2BD6; --tip-edge-2:#2C1470;
   --tip-ink:#FFFFFF; --tip-lore:#B4B4B4; --tip-id:#8C8C8C;
   --btn:#2F7A1F; --btn-hover:#3A8F27; --btn-ink:#FFFFFF;
-  --key-face:#C6C6C6; --key-ink:#383838; --key-light:#F4F4F4; --key-shade:#8B8B8B; --key-edge:#111111;
   --mc-aqua:#55FFFF; --mc-yellow:#FFFF55; --mc-white:#FFFFFF; --mc-shadow:#151515;
 
   --display:"Pixelify Sans","Courier New",monospace;
@@ -80,14 +76,14 @@ img{max-width:100%}
   margin-top:calc(-1 * env(safe-area-inset-top,0px));
   padding-top:env(safe-area-inset-top,0px);
 }
-.band :focus-visible{outline-color:var(--slot-sel)}
+.band :focus-visible{outline-color:var(--band-focus)}
 .band-inner{display:grid; gap:44px; padding-block:22px 56px}
 .topbar{display:flex; justify-content:flex-end; align-items:center; gap:12px 24px; flex-wrap:wrap}
 .toplinks{display:flex; gap:20px; font-size:15px; color:var(--band-muted)}
 .toplinks a{text-decoration:none}
 .toplinks a:hover{color:var(--band-ink); text-decoration:underline}
 
-.hero{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,468px); gap:40px 56px; align-items:end}
+.hero{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,420px); gap:40px 56px; align-items:end}
 .hero-copy{display:grid; gap:22px; min-width:0}
 h1{font-family:var(--display); font-size:clamp(46px,8.4vw,92px); line-height:.95; letter-spacing:-.01em}
 .lede{max-width:46ch; font-size:19px; color:var(--band-muted)}
@@ -101,42 +97,37 @@ h1{font-family:var(--display); font-size:clamp(46px,8.4vw,92px); line-height:.95
   border:0; border-left:1px solid var(--band-rule); padding:11px 14px; cursor:pointer;
 }
 .picker button:first-child{border-left:0; font-family:var(--body)}
-.picker button:hover{background:var(--hotbar-bg)}
+.picker button:hover{background:var(--band-hover)}
 .picker button[aria-pressed="true"]{background:var(--band-ink); color:var(--band)}
 .match{font-size:15px; color:var(--band-muted); min-height:1.55em}
 .match strong{color:var(--band-ink); font-weight:600}
 
-/* Hotbar */
-.hotbar-wrap{display:grid; gap:10px; justify-items:center; min-width:0; width:100%}
-.held{
-  font-family:var(--display); font-size:21px; line-height:1.3; min-height:1.3em;
-  color:var(--held, var(--mc-aqua)); text-shadow:.11em .11em 0 var(--mc-shadow);
+/* Item index */
+.index{display:grid; gap:12px; min-width:0}
+.index ol{list-style:none; padding:0; margin:0; border-top:1px solid var(--band-rule)}
+.index li{border-bottom:1px solid var(--band-rule)}
+.index a{
+  display:grid; grid-template-columns:30px minmax(0,1fr); grid-template-areas:"key name" "key meta";
+  column-gap:14px; padding:13px 4px; text-decoration:none; transition:opacity .2s;
 }
-.hotbar{
-  list-style:none; padding:3px; width:100%;
-  display:grid; grid-template-columns:repeat(9,minmax(0,1fr)); gap:3px;
-  background:var(--hotbar-bg); border:3px solid var(--hotbar-edge);
+.index a:hover{background:var(--band-hover)}
+.index a.is-off{opacity:.4}
+.index .key{
+  grid-area:key; align-self:center; display:grid; place-items:center; width:28px; height:28px;
+  border:1px solid var(--band-rule); font:500 13px/1 var(--mono); color:var(--band-muted);
 }
-.hotbar li{aspect-ratio:1; min-width:0}
-.slot{
-  position:relative; display:grid; place-items:center; width:100%; height:100%;
-  background:var(--slot); border:2px solid var(--slot-edge); text-decoration:none;
-}
-.slot canvas{width:74%; height:74%; image-rendering:pixelated; image-rendering:crisp-edges}
-.slot .key{position:absolute; left:3px; top:0; font:500 10px/1.4 var(--mono); color:var(--band-muted)}
-a.slot{cursor:pointer}
-a.slot.is-sel{border-color:var(--slot-sel); box-shadow:0 0 0 2px var(--slot-sel); z-index:1}
-a.slot.is-off canvas{filter:grayscale(1); opacity:.35}
-.hotbar-hint{font-size:14px; color:var(--band-muted); text-align:center}
-.hotbar-hint kbd{font:500 12px/1 var(--mono); border:1px solid var(--band-rule); padding:2px 5px}
+.index-name{grid-area:name; font-family:var(--display); font-size:22px; line-height:1.25; color:var(--name)}
+.index-meta{grid-area:meta; font-family:var(--mono); font-size:13px; color:var(--band-muted)}
+.hint{font-size:14px; color:var(--band-muted)}
+.hint kbd{font:500 12px/1 var(--mono); border:1px solid var(--band-rule); padding:2px 5px}
 
 /* ---------- Items ---------- */
 .items{padding-block:8px}
 .item{display:grid; gap:30px; padding-block:64px; border-top:1px solid var(--rule)}
-.item :is(.shots, .shot, .demo, .item-cols, .versions, .pitch){transition:opacity .2s}
+.item :is(.shot, .item-cols, .versions, .pitch){transition:opacity .2s}
 .item:first-child{border-top:0}
 .item:focus{outline:none}
-.item.is-off :is(.shots, .shot, .demo, .item-cols, .versions, .pitch){opacity:.4}
+.item.is-off :is(.shot, .item-cols, .versions, .pitch){opacity:.4}
 .item.is-off h2{color:var(--muted)}
 .item-head{display:grid; gap:12px; max-width:64ch}
 .kind{font-family:var(--mono); font-size:12.5px; letter-spacing:.07em; text-transform:uppercase; color:var(--muted)}
@@ -147,9 +138,8 @@ h2{font-family:var(--display); font-size:clamp(34px,5vw,50px); line-height:1.02}
 .versions .also{border:0; background:none; padding:0 2px; font-family:var(--body); color:var(--muted)}
 .off-note{font-family:var(--mono); font-size:14px; color:var(--ink); border-left:3px solid var(--rule-strong); padding-left:10px}
 
-.shots{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px}
-.shots figure, .shot{display:grid; gap:8px; align-content:start; min-width:0}
-.shots img, .shot img{display:block; width:100%; height:auto; image-rendering:pixelated; border:1px solid var(--rule-strong)}
+.shot{display:grid; gap:8px; align-content:start; min-width:0}
+.shot img{display:block; width:100%; height:auto; image-rendering:pixelated; border:1px solid var(--rule-strong)}
 .shot img{max-width:782px}
 figcaption{font-size:14px; color:var(--muted)}
 
@@ -184,27 +174,9 @@ code{font-family:var(--mono); font-size:.88em}
 }
 .btn:hover{background:var(--btn-hover)}
 .tip .btn{color:var(--btn-ink)}
-.btn svg{width:16px; height:16px; flex:none}
 
 /* Mode Switcher illustration */
-.demo{display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:14px}
-.demo-fig{display:grid; gap:8px; align-content:start; min-width:0}
-.demo-screen{
-  display:grid; place-items:center; align-content:center; gap:22px; min-height:220px; padding:36px 20px;
-  background:var(--band); border:1px solid var(--rule-strong);
-}
-.demo-msg{
-  font-family:var(--display); font-size:clamp(16px,2.3vw,22px); text-align:center;
-  color:var(--mc-white); text-shadow:.11em .11em 0 var(--mc-shadow);
-}
-.demo-keys{display:flex; align-items:center; gap:14px; color:var(--band-muted); font-size:14px}
-kbd.key{
-  display:inline-grid; place-items:center; width:54px; height:54px; padding-bottom:4px;
-  font:600 26px/1 var(--display); color:var(--key-ink); background:var(--key-face);
-  border:2px solid var(--key-edge);
-  box-shadow:inset 3px 3px 0 var(--key-light), inset -3px -5px 0 var(--key-shade);
-}
-.example{min-width:0; display:grid; gap:8px; align-content:start}
+.example{min-width:0; display:grid; gap:8px}
 .note{font-size:14px; color:var(--muted)}
 .chips-label{font-family:var(--mono); font-size:12px; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); margin-top:6px}
 .table-scroll{overflow-x:auto; border:1px solid var(--rule-strong); background:var(--surface)}
@@ -232,20 +204,17 @@ tbody tr:last-child td{border-bottom:0}
 
 @media (max-width:900px){
   .hero{grid-template-columns:minmax(0,1fr)}
-  .hotbar-wrap{max-width:468px}
   .install-cols{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:760px){
   .item{padding-block:48px}
-  .item-cols, .demo{grid-template-columns:minmax(0,1fr)}
-  .shots{grid-template-columns:minmax(0,1fr)}
-  .shots img{max-width:528px}
+  .item-cols{grid-template-columns:minmax(0,1fr)}
   .install-cols{grid-template-columns:minmax(0,1fr)}
   .lede{font-size:18px}
   .pitch{font-size:19px}
 }
 @media (hover: none){
-  .hotbar-hint{display:none}
+  .hint{display:none}
 }
 @media (prefers-reduced-motion: reduce){
   .item *{transition:none}
@@ -280,21 +249,14 @@ tbody tr:last-child td{border-bottom:0}
         </div>
       </div>
 
-      <div class="hotbar-wrap">
-        <p class="held" id="held" aria-hidden="true">Lunge Counter</p>
-        <ol class="hotbar" aria-label="Items">
-          <li><a class="slot is-sel" href="#lunge-counter" data-item="lunge-counter" data-name="Lunge Counter" style="--held:var(--mc-aqua)"><canvas data-icon="spear" width="16" height="16" aria-hidden="true"></canvas><span class="key" aria-hidden="true">1</span><span class="sr">Lunge Counter</span></a></li>
-          <li><a class="slot" href="#mode-switcher" data-item="mode-switcher" data-name="Mode Switcher" style="--held:var(--mc-white)"><canvas data-icon="lever" width="16" height="16" aria-hidden="true"></canvas><span class="key" aria-hidden="true">2</span><span class="sr">Mode Switcher</span></a></li>
-          <li><a class="slot" href="#rolo-pvp-pack" data-item="rolo-pvp-pack" data-name="Rolo PvP Pack" style="--held:var(--mc-yellow)"><canvas data-icon="heart" width="16" height="16" aria-hidden="true"></canvas><span class="key" aria-hidden="true">3</span><span class="sr">Rolo PvP Pack</span></a></li>
-          <li aria-hidden="true"><span class="slot"></span></li>
-          <li aria-hidden="true"><span class="slot"></span></li>
-          <li aria-hidden="true"><span class="slot"></span></li>
-          <li aria-hidden="true"><span class="slot"></span></li>
-          <li aria-hidden="true"><span class="slot"></span></li>
-          <li aria-hidden="true"><span class="slot"></span></li>
+      <nav class="index" aria-label="Items">
+        <ol>
+          <li><a href="#lunge-counter" data-item="lunge-counter" style="--name:var(--mc-aqua)"><span class="key" aria-hidden="true">1</span><span class="index-name">Lunge Counter</span><span class="index-meta">Fabric mod · 26.3, 26.1.2</span></a></li>
+          <li><a href="#mode-switcher" data-item="mode-switcher" style="--name:var(--mc-white)"><span class="key" aria-hidden="true">2</span><span class="index-name">Mode Switcher</span><span class="index-meta">Fabric mod · 1.21.11</span></a></li>
+          <li><a href="#rolo-pvp-pack" data-item="rolo-pvp-pack" style="--name:var(--mc-yellow)"><span class="key" aria-hidden="true">3</span><span class="index-name">Rolo PvP Pack</span><span class="index-meta">Resource pack · 1.21.11</span></a></li>
         </ol>
-        <p class="hotbar-hint">Press <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> to jump to an item.</p>
-      </div>
+        <p class="hint">Press <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> to jump to an item.</p>
+      </nav>
     </div>
   </div>
 </header>
@@ -311,20 +273,6 @@ tbody tr:last-child td{border-bottom:0}
       <p class="off-note" hidden></p>
     </div>
 
-    <div class="shots">
-      <figure>
-        <img src="images/lunge-counter-7.png" width="528" height="120" alt="White text reading Lunges: 7 above a full hunger bar">
-        <figcaption>Lunge III from a fresh spawn: 7 lunges.</figcaption>
-      </figure>
-      <figure>
-        <img src="images/lunge-counter-2.png" width="528" height="120" alt="Yellow text reading Lunges: 2 above a hunger bar that is just over half full">
-        <figcaption>Turns yellow at 3 or fewer.</figcaption>
-      </figure>
-      <figure>
-        <img src="images/lunge-counter-0.png" width="528" height="120" alt="Red text reading Lunges: 0 above a nearly empty hunger bar">
-        <figcaption>Red at 0: your jabs won't lunge until you eat.</figcaption>
-      </figure>
-    </div>
 
     <div class="item-cols">
       <div class="what">
@@ -333,7 +281,8 @@ tbody tr:last-child td{border-bottom:0}
           <li>Appears above your hunger bar while you hold a spear enchanted with Lunge.</li>
           <li>Counts with the game's own rules: each lunge costs 4 exhaustion per Lunge level, saturation goes before food, and lunging stops below 7 food (3½ drumsticks).</li>
           <li>Exact in singleplayer. On servers the number is one you're guaranteed to reach, at most one short of the real count.</li>
-          <li>Greys out in water and while gliding with an elytra, where Lunge doesn't work. Shows ∞ on Peaceful.</li>
+          <li>The number turns yellow at 3 or fewer and red at 0. It greys out in water and while gliding with an elytra, where Lunge doesn't work, and shows ∞ on Peaceful.</li>
+          <li>From a fresh spawn with Lunge III, you get 7 lunges.</li>
         </ul>
       </div>
 
@@ -347,7 +296,7 @@ tbody tr:last-child td{border-bottom:0}
         </ul>
         <p class="tip-id">mod id: lungecounter</p>
         <div class="tip-actions">
-          <a class="btn" href="https://github.com/yarden2012/rolo/raw/main/mc-mods/lunge-counter/dist/lunge-counter-1.1.0.jar"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M7 1h2v8h2v2H9v2H7v-2H5V9h2zM3 9h2v2H3zm8 0h2v2h-2zM1 13h14v2H1z"/></svg>Download .jar</a>
+          <a class="btn" href="https://github.com/yarden2012/rolo/raw/main/mc-mods/lunge-counter/dist/lunge-counter-1.1.0.jar">Download .jar</a>
           <a href="https://github.com/yarden2012/rolo/tree/main/mc-mods/lunge-counter">Source and readme</a>
         </div>
       </aside>
@@ -364,41 +313,31 @@ tbody tr:last-child td{border-bottom:0}
       <p class="off-note" hidden></p>
     </div>
 
-    <div class="demo">
-      <figure class="demo-fig">
-        <div class="demo-screen">
-          <p class="demo-msg">Switched to PvP mode (11 settings applied)</p>
-          <div class="demo-keys"><kbd class="key">G</kbd><span>switches back and forth</span></div>
-        </div>
-        <figcaption>The message above your hotbar after you press G, with all 11 settings ticked.</figcaption>
-      </figure>
-      <div class="example">
-        <div class="table-scroll">
-          <table>
-            <caption class="sr">Example Vanilla and PvP profiles</caption>
-            <thead><tr><th scope="col">Setting</th><th scope="col">Vanilla</th><th scope="col">PvP</th></tr></thead>
-            <tbody>
-              <tr><td>FOV</td><td>70</td><td>90</td></tr>
-              <tr><td>Render Distance</td><td>12</td><td>8</td></tr>
-              <tr><td>Particles</td><td>All</td><td>Minimal</td></tr>
-              <tr><td>View Bobbing</td><td>ON</td><td>OFF</td></tr>
-              <tr><td>Clouds</td><td>Fancy</td><td>OFF</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="note">Example profiles. You set your own values in the normal Options menus.</p>
-      </div>
-    </div>
-
     <div class="item-cols">
       <div class="what">
         <h3>What it does</h3>
         <ul>
-          <li>Press <strong>G</strong> to flip between your two profiles. You can rebind it under Options → Controls → Key Binds.</li>
+          <li>Press <strong>G</strong> to flip between your two profiles. A message above your hotbar says how many settings changed. You can rebind it under Options → Controls → Key Binds.</li>
           <li>You pick which settings switch, on the mod's config screen. Open it from Mod Menu or bind the “Open Mode Switcher Config” key.</li>
           <li>To fill a profile, set things up in the normal Options screens, then click <em>Save current as Vanilla</em> or <em>Save current as PvP</em>.</li>
           <li>Everything is saved in <code>config/modeswitcher.json</code>.</li>
         </ul>
+        <div class="example">
+          <div class="table-scroll">
+            <table>
+              <caption class="sr">Example Vanilla and PvP profiles</caption>
+              <thead><tr><th scope="col">Setting</th><th scope="col">Vanilla</th><th scope="col">PvP</th></tr></thead>
+              <tbody>
+                <tr><td>FOV</td><td>70</td><td>90</td></tr>
+                <tr><td>Render Distance</td><td>12</td><td>8</td></tr>
+                <tr><td>Particles</td><td>All</td><td>Minimal</td></tr>
+                <tr><td>View Bobbing</td><td>ON</td><td>OFF</td></tr>
+                <tr><td>Clouds</td><td>Fancy</td><td>OFF</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">Example profiles. You set your own values in the normal Options menus.</p>
+        </div>
         <p class="chips-label" id="ms-settings">Settings it can switch</p>
         <ul class="chips" aria-labelledby="ms-settings">
           <li>FOV</li><li>Mouse Sensitivity</li><li>Brightness</li><li>Render Distance</li><li>Max Framerate</li><li>Auto-Jump</li><li>View Bobbing</li><li>FOV Effects</li><li>Distortion Effects</li><li>Particles</li><li>Clouds</li>
@@ -415,7 +354,7 @@ tbody tr:last-child td{border-bottom:0}
         </ul>
         <p class="tip-id">mod id: modeswitcher</p>
         <div class="tip-actions">
-          <a class="btn" href="https://github.com/yarden2012/rolo/raw/main/mc-mods/mode-switcher/dist/mode-switcher-1.0.0.jar"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M7 1h2v8h2v2H9v2H7v-2H5V9h2zM3 9h2v2H3zm8 0h2v2h-2zM1 13h14v2H1z"/></svg>Download .jar</a>
+          <a class="btn" href="https://github.com/yarden2012/rolo/raw/main/mc-mods/mode-switcher/dist/mode-switcher-1.0.0.jar">Download .jar</a>
           <a href="https://github.com/yarden2012/rolo/tree/main/mc-mods/mode-switcher">Source and readme</a>
         </div>
       </aside>
@@ -459,7 +398,7 @@ tbody tr:last-child td{border-bottom:0}
         </ul>
         <p class="tip-id">pack_format 69</p>
         <div class="tip-actions">
-          <a class="btn" href="https://github.com/yarden2012/rolo/raw/main/texture-packs/rolo-pvp-pack-1.21.11.zip"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M7 1h2v8h2v2H9v2H7v-2H5V9h2zM3 9h2v2H3zm8 0h2v2h-2zM1 13h14v2H1z"/></svg>Download .zip</a>
+          <a class="btn" href="https://github.com/yarden2012/rolo/raw/main/texture-packs/rolo-pvp-pack-1.21.11.zip">Download .zip</a>
           <a href="https://github.com/yarden2012/rolo/tree/main/texture-packs">Source and readme</a>
         </div>
       </aside>
@@ -510,70 +449,13 @@ tbody tr:last-child td{border-bottom:0}
 
 <script>
 (function () {
-  // 16x16 pixel icons, one character per pixel ("." is transparent).
-  var ICONS = {
-    spear: {
-      colors: { W: "#EDEFF2", L: "#B3BAC2", G: "#4E3420", B: "#A0703F", D: "#5E3D1F" },
-      rows: [
-        "................", ".............WW.", "............WLW.", "...........WLLW.",
-        "..........WLLW..", ".........GWWW...", "........BGG.....", ".......BD.......",
-        "......BD........", ".....BD.........", "....BD..........", "...BD...........",
-        "..BD............", ".BD.............", ".D..............", "................"
-      ]
-    },
-    lever: {
-      colors: { K: "#6B4A2B", B: "#B08250", S: "#2E302F", L: "#9A9A9A", M: "#7A7A7A" },
-      rows: [
-        "................", "................", "...KK...........", "...KKB..........",
-        ".....BB.........", "......BB........", ".......BB.......", "........BB......",
-        ".........B......", "....SSSSSSSS....", "....SLLLLLLS....", "....SLMMMMLS....",
-        "....SLMMMMLS....", "....SSSSSSSS....", "................", "................"
-      ]
-    },
-    heart: {
-      colors: { O: "#3B0A0A", R: "#E8252B", H: "#FF8C8C" },
-      rows: [
-        "................", "................", "...OOO...OOO....", "..ORRRO.ORRRO...",
-        ".ORHHRRORRRRRO..", ".ORHRRRRRRRRRO..", ".ORRRRRRRRRRRO..", "..ORRRRRRRRRO...",
-        "...ORRRRRRRO....", "....ORRRRRO.....", ".....ORRRO......", "......ORO.......",
-        ".......O........", "................", "................", "................"
-      ]
-    }
-  };
-
-  document.querySelectorAll("canvas[data-icon]").forEach(function (canvas) {
-    var icon = ICONS[canvas.dataset.icon];
-    var ctx = canvas.getContext("2d");
-    if (!icon || !ctx) return;
-    icon.rows.forEach(function (row, y) {
-      for (var x = 0; x < row.length; x++) {
-        var color = icon.colors[row[x]];
-        if (color) { ctx.fillStyle = color; ctx.fillRect(x, y, 1, 1); }
-      }
-    });
-  });
-
-  var held = document.getElementById("held");
-  var slots = Array.prototype.slice.call(document.querySelectorAll("a.slot"));
+  var links = Array.prototype.slice.call(document.querySelectorAll(".index a"));
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  function select(slot) {
-    slots.forEach(function (s) { s.classList.toggle("is-sel", s === slot); });
-    held.textContent = slot.dataset.name;
-    held.style.setProperty("--held", slot.style.getPropertyValue("--held"));
-  }
-
-  slots.forEach(function (slot) {
-    slot.addEventListener("mouseenter", function () { select(slot); });
-    slot.addEventListener("focus", function () { select(slot); });
-    slot.addEventListener("click", function () { select(slot); });
-  });
-
   function jumpTo(index) {
-    var slot = slots[index];
-    if (!slot) return;
-    select(slot);
-    var item = document.getElementById(slot.dataset.item);
+    var link = links[index];
+    if (!link) return;
+    var item = document.getElementById(link.dataset.item);
     item.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
     item.focus({ preventScroll: true });
   }
@@ -582,14 +464,11 @@ tbody tr:last-child td{border-bottom:0}
     if (event.altKey || event.ctrlKey || event.metaKey || event.defaultPrevented) return;
     var target = event.target;
     if (target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
-    if (event.key >= "1" && event.key <= String(slots.length)) {
+    if (event.key >= "1" && event.key <= String(links.length)) {
       event.preventDefault();
       jumpTo(Number(event.key) - 1);
     }
   });
-
-  var initial = slots.filter(function (s) { return "#" + s.dataset.item === location.hash; })[0];
-  if (initial) select(initial);
 
   // Version picker: dims what doesn't run on the chosen Minecraft version.
   var buttons = Array.prototype.slice.call(document.querySelectorAll(".picker button"));
@@ -612,8 +491,8 @@ tbody tr:last-child td{border-bottom:0}
       item.classList.toggle("is-off", !ok);
       note.hidden = ok;
       note.textContent = ok ? "" : "Not made for Minecraft " + version + ".";
-      var slot = document.querySelector('a.slot[data-item="' + item.id + '"]');
-      if (slot) slot.classList.toggle("is-off", !ok);
+      var link = document.querySelector('.index a[data-item="' + item.id + '"]');
+      if (link) link.classList.toggle("is-off", !ok);
       if (ok) fits.push(name);
     });
     if (version === "all") {

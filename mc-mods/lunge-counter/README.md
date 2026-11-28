@@ -4,8 +4,6 @@ A client-side Fabric mod for Minecraft Java Edition **26.3** and **26.1.2** that
 how many spear **lunges** you can still do with the hunger you have left. The same jar works
 on both versions.
 
-![Lunge counter above the hunger bar: 7 lunges, 2 lunges, 0 lunges](preview.png)
-
 ## What it shows
 
 While you hold a spear enchanted with **Lunge** in your main hand (survival or adventure),

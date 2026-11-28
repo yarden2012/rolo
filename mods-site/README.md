@@ -1,10 +1,10 @@
 # Rolo Mods site
 
 A one-page download site for everything in `mc-mods/` and `texture-packs/`:
-Lunge Counter, Mode Switcher and the Rolo PvP Pack. It has a hotbar index (press 1, 2 or 3),
+Lunge Counter, Mode Switcher and the Rolo PvP Pack. It has a numbered index (press 1, 2 or 3),
 a "which Minecraft version do you play?" filter, and install steps.
 
-It's plain static files with no build step: `index.html` plus the screenshots in `images/`.
+It's plain static files with no build step: `index.html` plus the pack preview in `images/`.
 Open `index.html` in a browser to preview it.
 
 ## Putting it online
@@ -31,7 +31,6 @@ Each item is one `<article>` in `index.html`. Update its version number in the s
 line, the Minecraft versions (`data-versions` and the version tags), and the file name, size
 and link in its tooltip box.
 
-To add a new item, copy an `<article>`, then add a hotbar slot for it. Slots 4–9 are empty
-placeholders. Also add a pixel icon to `ICONS` in the script at the bottom of the page.
-If it supports a Minecraft version that isn't in the filter yet, add a button for it to the
-filter.
+To add a new item, copy an `<article>` and add a matching row to the numbered index at the
+top (the number keys follow the index order). If it supports a Minecraft version that isn't in
+the filter yet, add a button for it to the filter.
