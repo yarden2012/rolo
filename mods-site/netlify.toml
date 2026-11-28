@@ -1,0 +1,5 @@
+# Netlify config for the Rolo Mods site (a separate Netlify site from pkgfind).
+# Set the site's base directory to "mods-site"; paths here are relative to it.
+# Static files only, no build step.
+[build]
+  publish = "."

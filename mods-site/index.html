@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- head-only -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- /head-only -->
+<title>Rolo Mods</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<!-- head-only -->
+<meta name="description" content="Lunge Counter, Mode Switcher and the Rolo PvP Pack: two client-side Fabric mods and a HUD resource pack for Minecraft Java Edition 1.21.11, 26.1.2 and 26.3.">
+<meta name="theme-color" content="#1F2321">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rolo Mods">
+<meta property="og:description" content="Two client-side Fabric mods and a HUD resource pack for Minecraft Java Edition.">
+<meta property="og:image" content="https://raw.githubusercontent.com/yarden2012/rolo/main/mods-site/images/lunge-counter-7.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 1 16 13' shape-rendering='crispEdges'><rect x='3' y='2' width='3' height='1' fill='%233B0A0A'/><rect x='9' y='2' width='3' height='1' fill='%233B0A0A'/><rect x='2' y='3' width='1' height='1' fill='%233B0A0A'/><rect x='3' y='3' width='3' height='1' fill='%23E8252B'/><rect x='6' y='3' width='1' height='1' fill='%233B0A0A'/><rect x='8' y='3' width='1' height='1' fill='%233B0A0A'/><rect x='9' y='3' width='3' height='1' fill='%23E8252B'/><rect x='12' y='3' width='1' height='1' fill='%233B0A0A'/><rect x='1' y='4' width='1' height='1' fill='%233B0A0A'/><rect x='2' y='4' width='1' height='1' fill='%23E8252B'/><rect x='3' y='4' width='2' height='1' fill='%23FF8C8C'/><rect x='5' y='4' width='2' height='1' fill='%23E8252B'/><rect x='7' y='4' width='1' height='1' fill='%233B0A0A'/><rect x='8' y='4' width='5' height='1' fill='%23E8252B'/><rect x='13' y='4' width='1' height='1' fill='%233B0A0A'/><rect x='1' y='5' width='1' height='1' fill='%233B0A0A'/><rect x='2' y='5' width='1' height='1' fill='%23E8252B'/><rect x='3' y='5' width='1' height='1' fill='%23FF8C8C'/><rect x='4' y='5' width='9' height='1' fill='%23E8252B'/><rect x='13' y='5' width='1' height='1' fill='%233B0A0A'/><rect x='1' y='6' width='1' height='1' fill='%233B0A0A'/><rect x='2' y='6' width='11' height='1' fill='%23E8252B'/><rect x='13' y='6' width='1' height='1' fill='%233B0A0A'/><rect x='2' y='7' width='1' height='1' fill='%233B0A0A'/><rect x='3' y='7' width='9' height='1' fill='%23E8252B'/><rect x='12' y='7' width='1' height='1' fill='%233B0A0A'/><rect x='3' y='8' width='1' height='1' fill='%233B0A0A'/><rect x='4' y='8' width='7' height='1' fill='%23E8252B'/><rect x='11' y='8' width='1' height='1' fill='%233B0A0A'/><rect x='4' y='9' width='1' height='1' fill='%233B0A0A'/><rect x='5' y='9' width='5' height='1' fill='%23E8252B'/><rect x='10' y='9' width='1' height='1' fill='%233B0A0A'/><rect x='5' y='10' width='1' height='1' fill='%233B0A0A'/><rect x='6' y='10' width='3' height='1' fill='%23E8252B'/><rect x='9' y='10' width='1' height='1' fill='%233B0A0A'/><rect x='6' y='11' width='1' height='1' fill='%233B0A0A'/><rect x='7' y='11' width='1' height='1' fill='%23E8252B'/><rect x='8' y='11' width='1' height='1' fill='%233B0A0A'/><rect x='7' y='12' width='1' height='1' fill='%233B0A0A'/></svg>">
+<!-- /head-only -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout: a dark band opens the page with a nine-slot hotbar that indexes the items;
+   below it, one section per item (pictures, then what it does beside an install tooltip),
+   then install steps. In-game objects (hotbar, tooltip, keycap) keep their colours in both themes. */
+:root{
+  --bg:#EDF0E8; --surface:#F8FAF5; --ink:#1A1F16; --muted:#525C4C;
+  --rule:#CED5C6; --rule-strong:#AEB8A5; --accent:#2E6B1F; --focus:#1F5FB0;
+
+  --band:#1F2321; --band-ink:#ECEFE8; --band-muted:#A9B0A5; --band-rule:#454B47;
+  --hotbar-bg:#2A2D2B; --hotbar-edge:#6E736F; --slot:#3A3E3B; --slot-edge:#515652;
+  --slot-sel:#8EE3FF;
+  --tip-bg:#140A1F; --tip-edge-1:#5A2BD6; --tip-edge-2:#2C1470;
+  --tip-ink:#FFFFFF; --tip-lore:#B4B4B4; --tip-id:#8C8C8C;
+  --btn:#2F7A1F; --btn-hover:#3A8F27; --btn-ink:#FFFFFF;
+  --key-face:#C6C6C6; --key-ink:#383838; --key-light:#F4F4F4; --key-shade:#8B8B8B; --key-edge:#111111;
+  --mc-aqua:#55FFFF; --mc-yellow:#FFFF55; --mc-white:#FFFFFF; --mc-shadow:#151515;
+
+  --display:"Pixelify Sans","Courier New",monospace;
+  --body:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#131711; --surface:#1A1F18; --ink:#E5EAE0; --muted:#A2AC9B;
+    --rule:#2B3327; --rule-strong:#3E4839; --accent:#7CC45E; --focus:#8DB8F2;
+    --band:#0C0F0D; --band-rule:#343A36;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#131711; --surface:#1A1F18; --ink:#E5EAE0; --muted:#A2AC9B;
+  --rule:#2B3327; --rule-strong:#3E4839; --accent:#7CC45E; --focus:#8DB8F2;
+  --band:#0C0F0D; --band-rule:#343A36;
+  color-scheme:dark;
+}
+:root{padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px)}
+
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--body); font-size:17px; line-height:1.55;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
+h1,h2,h3{text-wrap:balance; font-weight:600}
+a{color:inherit; text-underline-offset:.18em}
+:focus-visible{outline:3px solid var(--focus); outline-offset:3px}
+img{max-width:100%}
+.sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap}
+.wrap{
+  max-width:1100px; margin-inline:auto;
+  padding-left:max(16px, env(safe-area-inset-left,0px));
+  padding-right:max(16px, env(safe-area-inset-right,0px));
+}
+
+/* ---------- Band ---------- */
+.band{
+  background:var(--band); color:var(--band-ink);
+  margin-top:calc(-1 * env(safe-area-inset-top,0px));
+  padding-top:env(safe-area-inset-top,0px);
+}
+.band :focus-visible{outline-color:var(--slot-sel)}
+.band-inner{display:grid; gap:44px; padding-block:22px 56px}
+.topbar{display:flex; justify-content:flex-end; align-items:center; gap:12px 24px; flex-wrap:wrap}
+.toplinks{display:flex; gap:20px; font-size:15px; color:var(--band-muted)}
+.toplinks a{text-decoration:none}
+.toplinks a:hover{color:var(--band-ink); text-decoration:underline}
+
+.hero{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,468px); gap:40px 56px; align-items:end}
+.hero-copy{display:grid; gap:22px; min-width:0}
+h1{font-family:var(--display); font-size:clamp(46px,8.4vw,92px); line-height:.95; letter-spacing:-.01em}
+.lede{max-width:46ch; font-size:19px; color:var(--band-muted)}
+.lede strong{color:var(--band-ink); font-weight:600}
+
+.picker{display:grid; gap:10px}
+.picker-label{font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--band-muted)}
+.picker-row{display:flex; flex-wrap:wrap; border:1px solid var(--band-rule); width:max-content; max-width:100%}
+.picker button{
+  font:500 15px/1 var(--mono); color:var(--band-ink); background:transparent;
+  border:0; border-left:1px solid var(--band-rule); padding:11px 14px; cursor:pointer;
+}
+.picker button:first-child{border-left:0; font-family:var(--body)}
+.picker button:hover{background:var(--hotbar-bg)}
+.picker button[aria-pressed="true"]{background:var(--band-ink); color:var(--band)}
+.match{font-size:15px; color:var(--band-muted); min-height:1.55em}
+.match strong{color:var(--band-ink); font-weight:600}
+
+/* Hotbar */
+.hotbar-wrap{display:grid; gap:10px; justify-items:center; min-width:0; width:100%}
+.held{
+  font-family:var(--display); font-size:21px; line-height:1.3; min-height:1.3em;
+  color:var(--held, var(--mc-aqua)); text-shadow:.11em .11em 0 var(--mc-shadow);
+}
+.hotbar{
+  list-style:none; padding:3px; width:100%;
+  display:grid; grid-template-columns:repeat(9,minmax(0,1fr)); gap:3px;
+  background:var(--hotbar-bg); border:3px solid var(--hotbar-edge);
+}
+.hotbar li{aspect-ratio:1; min-width:0}
+.slot{
+  position:relative; display:grid; place-items:center; width:100%; height:100%;
+  background:var(--slot); border:2px solid var(--slot-edge); text-decoration:none;
+}
+.slot canvas{width:74%; height:74%; image-rendering:pixelated; image-rendering:crisp-edges}
+.slot .key{position:absolute; left:3px; top:0; font:500 10px/1.4 var(--mono); color:var(--band-muted)}
+a.slot{cursor:pointer}
+a.slot.is-sel{border-color:var(--slot-sel); box-shadow:0 0 0 2px var(--slot-sel); z-index:1}
+a.slot.is-off canvas{filter:grayscale(1); opacity:.35}
+.hotbar-hint{font-size:14px; color:var(--band-muted); text-align:center}
+.hotbar-hint kbd{font:500 12px/1 var(--mono); border:1px solid var(--band-rule); padding:2px 5px}
+
+/* ---------- Items ---------- */
+.items{padding-block:8px}
+.item{display:grid; gap:30px; padding-block:64px; border-top:1px solid var(--rule)}
+.item :is(.shots, .shot, .demo, .item-cols, .versions, .pitch){transition:opacity .2s}
+.item:first-child{border-top:0}
+.item:focus{outline:none}
+.item.is-off :is(.shots, .shot, .demo, .item-cols, .versions, .pitch){opacity:.4}
+.item.is-off h2{color:var(--muted)}
+.item-head{display:grid; gap:12px; max-width:64ch}
+.kind{font-family:var(--mono); font-size:12.5px; letter-spacing:.07em; text-transform:uppercase; color:var(--muted)}
+h2{font-family:var(--display); font-size:clamp(34px,5vw,50px); line-height:1.02}
+.pitch{font-size:21px; line-height:1.4}
+.versions{list-style:none; padding:0; display:flex; flex-wrap:wrap; align-items:center; gap:8px}
+.versions li{font-family:var(--mono); font-size:14px; padding:3px 10px; border:1px solid var(--rule-strong); background:var(--surface)}
+.versions .also{border:0; background:none; padding:0 2px; font-family:var(--body); color:var(--muted)}
+.off-note{font-family:var(--mono); font-size:14px; color:var(--ink); border-left:3px solid var(--rule-strong); padding-left:10px}
+
+.shots{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px}
+.shots figure, .shot{display:grid; gap:8px; align-content:start; min-width:0}
+.shots img, .shot img{display:block; width:100%; height:auto; image-rendering:pixelated; border:1px solid var(--rule-strong)}
+.shot img{max-width:782px}
+figcaption{font-size:14px; color:var(--muted)}
+
+.item-cols{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:32px 56px; align-items:start}
+.what{display:grid; gap:14px; min-width:0}
+.what h3, .install h3{font-family:var(--display); font-size:22px}
+.what ul{padding-left:1.1em; display:grid; gap:9px; list-style:square}
+.what li::marker{color:var(--accent)}
+.what .chips{list-style:none; padding:0; display:flex; flex-wrap:wrap; gap:6px}
+.chips li{font-size:14px; padding:2px 9px; background:var(--surface); border:1px solid var(--rule)}
+code{font-family:var(--mono); font-size:.88em}
+
+/* Install tooltip: the in-game item tooltip, with a lore line per requirement */
+.tip{
+  display:grid; gap:5px; min-width:0;
+  background:var(--tip-bg); color:var(--tip-lore); font-size:15px; line-height:1.5;
+  padding:16px 18px 18px; border:3px solid transparent;
+  border-image:linear-gradient(var(--tip-edge-1), var(--tip-edge-2)) 1;
+  box-shadow:0 0 0 3px var(--tip-bg);
+  margin:3px;
+}
+.tip-name{font-family:var(--display); font-size:23px; line-height:1.25; color:var(--name, var(--mc-white)); text-shadow:.1em .1em 0 var(--mc-shadow)}
+.tip-file{font-family:var(--mono); font-size:13.5px; color:var(--tip-ink); overflow-wrap:anywhere}
+.tip ul{list-style:none; padding:0; display:grid; gap:3px}
+.tip a{color:var(--tip-ink)}
+.tip-id{font-family:var(--mono); font-size:12.5px; color:var(--tip-id); margin-top:4px}
+.tip-actions{display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px; margin-top:12px}
+.btn{
+  display:inline-flex; align-items:center; gap:10px; padding:11px 18px;
+  background:var(--btn); color:var(--btn-ink); font-weight:600; font-size:16px; text-decoration:none;
+  box-shadow:inset 2px 2px 0 rgb(255 255 255 / .28), inset -2px -3px 0 rgb(0 0 0 / .35);
+}
+.btn:hover{background:var(--btn-hover)}
+.tip .btn{color:var(--btn-ink)}
+.btn svg{width:16px; height:16px; flex:none}
+
+/* Mode Switcher illustration */
+.demo{display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:14px}
+.demo-fig{display:grid; gap:8px; align-content:start; min-width:0}
+.demo-screen{
+  display:grid; place-items:center; align-content:center; gap:22px; min-height:220px; padding:36px 20px;
+  background:var(--band); border:1px solid var(--rule-strong);
+}
+.demo-msg{
+  font-family:var(--display); font-size:clamp(16px,2.3vw,22px); text-align:center;
+  color:var(--mc-white); text-shadow:.11em .11em 0 var(--mc-shadow);
+}
+.demo-keys{display:flex; align-items:center; gap:14px; color:var(--band-muted); font-size:14px}
+kbd.key{
+  display:inline-grid; place-items:center; width:54px; height:54px; padding-bottom:4px;
+  font:600 26px/1 var(--display); color:var(--key-ink); background:var(--key-face);
+  border:2px solid var(--key-edge);
+  box-shadow:inset 3px 3px 0 var(--key-light), inset -3px -5px 0 var(--key-shade);
+}
+.example{min-width:0; display:grid; gap:8px; align-content:start}
+.note{font-size:14px; color:var(--muted)}
+.chips-label{font-family:var(--mono); font-size:12px; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); margin-top:6px}
+.table-scroll{overflow-x:auto; border:1px solid var(--rule-strong); background:var(--surface)}
+table{border-collapse:collapse; width:100%; font-size:14.5px; font-variant-numeric:tabular-nums}
+th,td{text-align:left; padding:7px 12px; border-bottom:1px solid var(--rule); white-space:nowrap}
+thead th{font-family:var(--mono); font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); font-weight:500}
+tbody tr:last-child td{border-bottom:0}
+
+/* ---------- Install ---------- */
+.install{display:grid; gap:36px; padding-block:64px 72px; border-top:1px solid var(--rule)}
+.install-head{display:grid; gap:10px; max-width:62ch}
+.install-head p{color:var(--muted)}
+.install-cols{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:36px 48px}
+.install-cols > div{display:grid; gap:14px; align-content:start; min-width:0}
+.steps{list-style:none; padding:0; display:grid; gap:12px; counter-reset:step}
+.steps li{counter-increment:step; display:grid; grid-template-columns:30px minmax(0,1fr); gap:10px}
+.steps li::before{content:counter(step); font-family:var(--display); font-size:19px; line-height:1.3; color:var(--accent)}
+.path-list{display:grid; gap:10px}
+.path-list dt{font-weight:600}
+.path-list dd{font-family:var(--mono); font-size:13.5px; color:var(--muted); overflow-wrap:anywhere}
+
+/* ---------- Footer ---------- */
+.foot{background:var(--surface); border-top:1px solid var(--rule)}
+.foot-inner{display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px 32px; padding-block:28px; font-size:14px; color:var(--muted)}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .hotbar-wrap{max-width:468px}
+  .install-cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .item{padding-block:48px}
+  .item-cols, .demo{grid-template-columns:minmax(0,1fr)}
+  .shots{grid-template-columns:minmax(0,1fr)}
+  .shots img{max-width:528px}
+  .install-cols{grid-template-columns:minmax(0,1fr)}
+  .lede{font-size:18px}
+  .pitch{font-size:19px}
+}
+@media (hover: none){
+  .hotbar-hint{display:none}
+}
+@media (prefers-reduced-motion: reduce){
+  .item *{transition:none}
+}
+</style>
+</head>
+<body>
+
+<header class="band" id="top">
+  <div class="wrap band-inner">
+    <nav class="topbar" aria-label="Site">
+      <div class="toplinks">
+        <a href="#install">How to install</a>
+        <a href="https://github.com/yarden2012/rolo">GitHub</a>
+      </div>
+    </nav>
+
+    <div class="hero">
+      <div class="hero-copy">
+        <h1>Rolo Mods</h1>
+        <p class="lede"><strong>Two Fabric mods and a HUD resource pack</strong> for Minecraft Java Edition. All three only change things on your end, so they work on any server.</p>
+
+        <div class="picker">
+          <span class="picker-label" id="picker-label">I play Minecraft</span>
+          <div class="picker-row" role="group" aria-labelledby="picker-label">
+            <button type="button" id="v-all" data-version="all" aria-pressed="true">Any version</button>
+            <button type="button" id="v-26-3" data-version="26.3" aria-pressed="false">26.3</button>
+            <button type="button" id="v-26-1-2" data-version="26.1.2" aria-pressed="false">26.1.2</button>
+            <button type="button" id="v-1-21-11" data-version="1.21.11" aria-pressed="false">1.21.11</button>
+          </div>
+          <p class="match" id="match" aria-live="polite">Three items, for Minecraft 1.21.11, 26.1.2 and 26.3.</p>
+        </div>
+      </div>
+
+      <div class="hotbar-wrap">
+        <p class="held" id="held" aria-hidden="true">Lunge Counter</p>
+        <ol class="hotbar" aria-label="Items">
+          <li><a class="slot is-sel" href="#lunge-counter" data-item="lunge-counter" data-name="Lunge Counter" style="--held:var(--mc-aqua)"><canvas data-icon="spear" width="16" height="16" aria-hidden="true"></canvas><span class="key" aria-hidden="true">1</span><span class="sr">Lunge Counter</span></a></li>
+          <li><a class="slot" href="#mode-switcher" data-item="mode-switcher" data-name="Mode Switcher" style="--held:var(--mc-white)"><canvas data-icon="lever" width="16" height="16" aria-hidden="true"></canvas><span class="key" aria-hidden="true">2</span><span class="sr">Mode Switcher</span></a></li>
+          <li><a class="slot" href="#rolo-pvp-pack" data-item="rolo-pvp-pack" data-name="Rolo PvP Pack" style="--held:var(--mc-yellow)"><canvas data-icon="heart" width="16" height="16" aria-hidden="true"></canvas><span class="key" aria-hidden="true">3</span><span class="sr">Rolo PvP Pack</span></a></li>
+          <li aria-hidden="true"><span class="slot"></span></li>
+          <li aria-hidden="true"><span class="slot"></span></li>
+          <li aria-hidden="true"><span class="slot"></span></li>
+          <li aria-hidden="true"><span class="slot"></span></li>
+          <li aria-hidden="true"><span class="slot"></span></li>
+          <li aria-hidden="true"><span class="slot"></span></li>
+        </ol>
+        <p class="hotbar-hint">Press <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> to jump to an item.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap items">
+
+  <!-- Lunge Counter -->
+  <article class="item" id="lunge-counter" tabindex="-1" data-versions="26.3 26.1.2" style="--name:var(--mc-aqua)">
+    <div class="item-head">
+      <p class="kind">Fabric mod · client-side · v1.1.0</p>
+      <h2>Lunge Counter</h2>
+      <p class="pitch">Shows how many spear lunges you can still do before you're too hungry to lunge.</p>
+      <ul class="versions" aria-label="Minecraft versions"><li>26.3</li><li>26.1.2</li></ul>
+      <p class="off-note" hidden></p>
+    </div>
+
+    <div class="shots">
+      <figure>
+        <img src="images/lunge-counter-7.png" width="528" height="120" alt="White text reading Lunges: 7 above a full hunger bar">
+        <figcaption>Lunge III from a fresh spawn: 7 lunges.</figcaption>
+      </figure>
+      <figure>
+        <img src="images/lunge-counter-2.png" width="528" height="120" alt="Yellow text reading Lunges: 2 above a hunger bar that is just over half full">
+        <figcaption>Turns yellow at 3 or fewer.</figcaption>
+      </figure>
+      <figure>
+        <img src="images/lunge-counter-0.png" width="528" height="120" alt="Red text reading Lunges: 0 above a nearly empty hunger bar">
+        <figcaption>Red at 0: your jabs won't lunge until you eat.</figcaption>
+      </figure>
+    </div>
+
+    <div class="item-cols">
+      <div class="what">
+        <h3>What it does</h3>
+        <ul>
+          <li>Appears above your hunger bar while you hold a spear enchanted with Lunge.</li>
+          <li>Counts with the game's own rules: each lunge costs 4 exhaustion per Lunge level, saturation goes before food, and lunging stops below 7 food (3½ drumsticks).</li>
+          <li>Exact in singleplayer. On servers the number is one you're guaranteed to reach, at most one short of the real count.</li>
+          <li>Greys out in water and while gliding with an elytra, where Lunge doesn't work. Shows ∞ on Peaceful.</li>
+        </ul>
+      </div>
+
+      <aside class="tip" aria-label="Download Lunge Counter">
+        <p class="tip-name">Lunge Counter</p>
+        <p class="tip-file">lunge-counter-1.1.0.jar · 10.4 KB</p>
+        <ul>
+          <li>Needs <a href="https://fabricmc.net/use/installer/">Fabric Loader</a> 0.20.1 or newer</li>
+          <li>Needs <a href="https://modrinth.com/mod/fabric-api">Fabric API</a>: 0.167+ on 26.3, 0.155+ on 26.1.2</li>
+          <li>One jar works on both versions</li>
+        </ul>
+        <p class="tip-id">mod id: lungecounter</p>
+        <div class="tip-actions">
+          <a class="btn" href="https://github.com/yarden2012/rolo/raw/main/mc-mods/lunge-counter/dist/lunge-counter-1.1.0.jar"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M7 1h2v8h2v2H9v2H7v-2H5V9h2zM3 9h2v2H3zm8 0h2v2h-2zM1 13h14v2H1z"/></svg>Download .jar</a>
+          <a href="https://github.com/yarden2012/rolo/tree/main/mc-mods/lunge-counter">Source and readme</a>
+        </div>
+      </aside>
+    </div>
+  </article>
+
+  <!-- Mode Switcher -->
+  <article class="item" id="mode-switcher" tabindex="-1" data-versions="1.21.11" style="--name:var(--mc-white)">
+    <div class="item-head">
+      <p class="kind">Fabric mod · client-side · v1.0.0</p>
+      <h2>Mode Switcher</h2>
+      <p class="pitch">Swaps your settings between a Vanilla setup and a PvP setup with one key.</p>
+      <ul class="versions" aria-label="Minecraft versions"><li>1.21.11</li></ul>
+      <p class="off-note" hidden></p>
+    </div>
+
+    <div class="demo">
+      <figure class="demo-fig">
+        <div class="demo-screen">
+          <p class="demo-msg">Switched to PvP mode (11 settings applied)</p>
+          <div class="demo-keys"><kbd class="key">G</kbd><span>switches back and forth</span></div>
+        </div>
+        <figcaption>The message above your hotbar after you press G, with all 11 settings ticked.</figcaption>
+      </figure>
+      <div class="example">
+        <div class="table-scroll">
+          <table>
+            <caption class="sr">Example Vanilla and PvP profiles</caption>
+            <thead><tr><th scope="col">Setting</th><th scope="col">Vanilla</th><th scope="col">PvP</th></tr></thead>
+            <tbody>
+              <tr><td>FOV</td><td>70</td><td>90</td></tr>
+              <tr><td>Render Distance</td><td>12</td><td>8</td></tr>
+              <tr><td>Particles</td><td>All</td><td>Minimal</td></tr>
+              <tr><td>View Bobbing</td><td>ON</td><td>OFF</td></tr>
+              <tr><td>Clouds</td><td>Fancy</td><td>OFF</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Example profiles. You set your own values in the normal Options menus.</p>
+      </div>
+    </div>
+
+    <div class="item-cols">
+      <div class="what">
+        <h3>What it does</h3>
+        <ul>
+          <li>Press <strong>G</strong> to flip between your two profiles. You can rebind it under Options → Controls → Key Binds.</li>
+          <li>You pick which settings switch, on the mod's config screen. Open it from Mod Menu or bind the “Open Mode Switcher Config” key.</li>
+          <li>To fill a profile, set things up in the normal Options screens, then click <em>Save current as Vanilla</em> or <em>Save current as PvP</em>.</li>
+          <li>Everything is saved in <code>config/modeswitcher.json</code>.</li>
+        </ul>
+        <p class="chips-label" id="ms-settings">Settings it can switch</p>
+        <ul class="chips" aria-labelledby="ms-settings">
+          <li>FOV</li><li>Mouse Sensitivity</li><li>Brightness</li><li>Render Distance</li><li>Max Framerate</li><li>Auto-Jump</li><li>View Bobbing</li><li>FOV Effects</li><li>Distortion Effects</li><li>Particles</li><li>Clouds</li>
+        </ul>
+      </div>
+
+      <aside class="tip" aria-label="Download Mode Switcher">
+        <p class="tip-name">Mode Switcher</p>
+        <p class="tip-file">mode-switcher-1.0.0.jar · 23.3 KB</p>
+        <ul>
+          <li>Needs <a href="https://fabricmc.net/use/installer/">Fabric Loader</a> 0.17 or newer</li>
+          <li>Needs <a href="https://modrinth.com/mod/fabric-api">Fabric API</a> 0.141+ for 1.21.11</li>
+          <li>Works best with <a href="https://modrinth.com/mod/modmenu">Mod Menu</a> 17, to open its settings from the Mods list</li>
+        </ul>
+        <p class="tip-id">mod id: modeswitcher</p>
+        <div class="tip-actions">
+          <a class="btn" href="https://github.com/yarden2012/rolo/raw/main/mc-mods/mode-switcher/dist/mode-switcher-1.0.0.jar"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M7 1h2v8h2v2H9v2H7v-2H5V9h2zM3 9h2v2H3zm8 0h2v2h-2zM1 13h14v2H1z"/></svg>Download .jar</a>
+          <a href="https://github.com/yarden2012/rolo/tree/main/mc-mods/mode-switcher">Source and readme</a>
+        </div>
+      </aside>
+    </div>
+  </article>
+
+  <!-- Rolo PvP Pack -->
+  <article class="item" id="rolo-pvp-pack" tabindex="-1" data-versions="1.21.11" style="--name:var(--mc-yellow)">
+    <div class="item-head">
+      <p class="kind">Resource pack · HUD only</p>
+      <h2>Rolo PvP Pack</h2>
+      <p class="pitch">A cleaner, higher-contrast HUD: flat hearts, orange drumsticks, bold armor icons and a bright hotbar selection.</p>
+      <ul class="versions" aria-label="Minecraft versions"><li>1.21.11</li><li class="also">also loads on 1.21.4 and later 1.21 releases</li></ul>
+      <p class="off-note" hidden></p>
+    </div>
+
+    <figure class="shot">
+      <img src="images/rolo-pvp-pack.png" width="782" height="240" alt="The pack's HUD: silver Y-shaped armor icons, flat red hearts, orange drumsticks with golden bones, a dark green XP bar and a dark hotbar with a cyan selected slot">
+      <figcaption>Every HUD sprite the pack replaces.</figcaption>
+    </figure>
+
+    <div class="item-cols">
+      <div class="what">
+        <h3>What it changes</h3>
+        <ul>
+          <li>Hearts: flat bright red with a dark outline and a small highlight, including the blinking and container versions.</li>
+          <li>Hunger: orange drumsticks with a golden bone, plus the Hunger-effect versions.</li>
+          <li>Armor: bold silver “Y” icons, with half and empty versions.</li>
+          <li>XP bar in dark, muted green. Hotbar with a dark fill, light border and a bright cyan selected slot.</li>
+          <li>Items and blocks keep their vanilla textures.</li>
+        </ul>
+      </div>
+
+      <aside class="tip" aria-label="Download Rolo PvP Pack">
+        <p class="tip-name">Rolo PvP Pack</p>
+        <p class="tip-file">rolo-pvp-pack-1.21.11.zip · 7.3 KB</p>
+        <ul>
+          <li>No mod loader needed</li>
+          <li>Goes in your <code>resourcepacks</code> folder, still zipped</li>
+          <li>Loads without an “incompatible” warning from 1.21.4 up</li>
+        </ul>
+        <p class="tip-id">pack_format 69</p>
+        <div class="tip-actions">
+          <a class="btn" href="https://github.com/yarden2012/rolo/raw/main/texture-packs/rolo-pvp-pack-1.21.11.zip"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M7 1h2v8h2v2H9v2H7v-2H5V9h2zM3 9h2v2H3zm8 0h2v2h-2zM1 13h14v2H1z"/></svg>Download .zip</a>
+          <a href="https://github.com/yarden2012/rolo/tree/main/texture-packs">Source and readme</a>
+        </div>
+      </aside>
+    </div>
+  </article>
+</main>
+
+<section class="wrap install" id="install" aria-labelledby="install-title">
+  <div class="install-head">
+    <h2 id="install-title">How to install</h2>
+    <p>Mods need Fabric. The resource pack works on any Minecraft install, with or without mods.</p>
+  </div>
+  <div class="install-cols">
+    <div>
+      <h3>Fabric mods</h3>
+      <ol class="steps">
+        <li><span>Run the <a href="https://fabricmc.net/use/installer/">Fabric installer</a> and pick the Minecraft version you play.</span></li>
+        <li><span>Download <a href="https://modrinth.com/mod/fabric-api">Fabric API</a> for that same version, and the mod's .jar from this page.</span></li>
+        <li><span>Put both .jar files in the <code>mods</code> folder inside <code>.minecraft</code>. Make the folder if it isn't there.</span></li>
+        <li><span>Start the game with the Fabric profile in the Minecraft Launcher.</span></li>
+      </ol>
+    </div>
+    <div>
+      <h3>Resource pack</h3>
+      <ol class="steps">
+        <li><span>Put the .zip in the <code>resourcepacks</code> folder inside <code>.minecraft</code>. Don't unzip it.</span></li>
+        <li><span>In game, open Options → Resource Packs.</span></li>
+        <li><span>Click the pack to move it to the Selected side, then click Done.</span></li>
+      </ol>
+    </div>
+    <div class="paths">
+      <h3>Where's .minecraft?</h3>
+      <dl class="path-list">
+        <div><dt>Windows</dt><dd>%APPDATA%\.minecraft</dd></div>
+        <div><dt>macOS</dt><dd>~/Library/Application Support/minecraft</dd></div>
+        <div><dt>Linux</dt><dd>~/.minecraft</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <p>Rolo Mods by yarden2012 · MIT licence · <a href="https://github.com/yarden2012/rolo">Source on GitHub</a></p>
+    <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // 16x16 pixel icons, one character per pixel ("." is transparent).
+  var ICONS = {
+    spear: {
+      colors: { W: "#EDEFF2", L: "#B3BAC2", G: "#4E3420", B: "#A0703F", D: "#5E3D1F" },
+      rows: [
+        "................", ".............WW.", "............WLW.", "...........WLLW.",
+        "..........WLLW..", ".........GWWW...", "........BGG.....", ".......BD.......",
+        "......BD........", ".....BD.........", "....BD..........", "...BD...........",
+        "..BD............", ".BD.............", ".D..............", "................"
+      ]
+    },
+    lever: {
+      colors: { K: "#6B4A2B", B: "#B08250", S: "#2E302F", L: "#9A9A9A", M: "#7A7A7A" },
+      rows: [
+        "................", "................", "...KK...........", "...KKB..........",
+        ".....BB.........", "......BB........", ".......BB.......", "........BB......",
+        ".........B......", "....SSSSSSSS....", "....SLLLLLLS....", "....SLMMMMLS....",
+        "....SLMMMMLS....", "....SSSSSSSS....", "................", "................"
+      ]
+    },
+    heart: {
+      colors: { O: "#3B0A0A", R: "#E8252B", H: "#FF8C8C" },
+      rows: [
+        "................", "................", "...OOO...OOO....", "..ORRRO.ORRRO...",
+        ".ORHHRRORRRRRO..", ".ORHRRRRRRRRRO..", ".ORRRRRRRRRRRO..", "..ORRRRRRRRRO...",
+        "...ORRRRRRRO....", "....ORRRRRO.....", ".....ORRRO......", "......ORO.......",
+        ".......O........", "................", "................", "................"
+      ]
+    }
+  };
+
+  document.querySelectorAll("canvas[data-icon]").forEach(function (canvas) {
+    var icon = ICONS[canvas.dataset.icon];
+    var ctx = canvas.getContext("2d");
+    if (!icon || !ctx) return;
+    icon.rows.forEach(function (row, y) {
+      for (var x = 0; x < row.length; x++) {
+        var color = icon.colors[row[x]];
+        if (color) { ctx.fillStyle = color; ctx.fillRect(x, y, 1, 1); }
+      }
+    });
+  });
+
+  var held = document.getElementById("held");
+  var slots = Array.prototype.slice.call(document.querySelectorAll("a.slot"));
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function select(slot) {
+    slots.forEach(function (s) { s.classList.toggle("is-sel", s === slot); });
+    held.textContent = slot.dataset.name;
+    held.style.setProperty("--held", slot.style.getPropertyValue("--held"));
+  }
+
+  slots.forEach(function (slot) {
+    slot.addEventListener("mouseenter", function () { select(slot); });
+    slot.addEventListener("focus", function () { select(slot); });
+    slot.addEventListener("click", function () { select(slot); });
+  });
+
+  function jumpTo(index) {
+    var slot = slots[index];
+    if (!slot) return;
+    select(slot);
+    var item = document.getElementById(slot.dataset.item);
+    item.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    item.focus({ preventScroll: true });
+  }
+
+  document.addEventListener("keydown", function (event) {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.defaultPrevented) return;
+    var target = event.target;
+    if (target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
+    if (event.key >= "1" && event.key <= String(slots.length)) {
+      event.preventDefault();
+      jumpTo(Number(event.key) - 1);
+    }
+  });
+
+  var initial = slots.filter(function (s) { return "#" + s.dataset.item === location.hash; })[0];
+  if (initial) select(initial);
+
+  // Version picker: dims what doesn't run on the chosen Minecraft version.
+  var buttons = Array.prototype.slice.call(document.querySelectorAll(".picker button"));
+  var items = Array.prototype.slice.call(document.querySelectorAll(".item"));
+  var match = document.getElementById("match");
+  var STORE_KEY = "rolo-mods-version";
+
+  function listNames(names) {
+    if (names.length < 2) return names.join("");
+    return names.slice(0, -1).join(", ") + " and " + names[names.length - 1];
+  }
+
+  function applyVersion(version) {
+    buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.version === version)); });
+    var fits = [];
+    items.forEach(function (item) {
+      var ok = version === "all" || item.dataset.versions.split(" ").indexOf(version) !== -1;
+      var name = item.querySelector("h2").textContent;
+      var note = item.querySelector(".off-note");
+      item.classList.toggle("is-off", !ok);
+      note.hidden = ok;
+      note.textContent = ok ? "" : "Not made for Minecraft " + version + ".";
+      var slot = document.querySelector('a.slot[data-item="' + item.id + '"]');
+      if (slot) slot.classList.toggle("is-off", !ok);
+      if (ok) fits.push(name);
+    });
+    if (version === "all") {
+      match.textContent = "Three items, for Minecraft 1.21.11, 26.1.2 and 26.3.";
+    } else {
+      match.innerHTML = "";
+      match.append("Works on " + version + ": ");
+      var strong = document.createElement("strong");
+      strong.textContent = listNames(fits);
+      match.append(strong, ".");
+    }
+  }
+
+  buttons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      applyVersion(button.dataset.version);
+      try { localStorage.setItem(STORE_KEY, button.dataset.version); } catch (e) {}
+    });
+  });
+
+  var saved = null;
+  try { saved = localStorage.getItem(STORE_KEY); } catch (e) {}
+  if (saved && buttons.some(function (b) { return b.dataset.version === saved; })) applyVersion(saved);
+})();
+</script>
+</body>
+</html>
