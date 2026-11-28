@@ -1,0 +1,29 @@
+{
+	"schemaVersion": 1,
+	"id": "lungecounter",
+	"version": "${version}",
+	"name": "Lunge Counter",
+	"description": "Shows how many spear lunges (the Lunge enchantment) you can still do with the hunger you have left.",
+	"authors": [
+		"yarden2012"
+	],
+	"contact": {
+		"sources": "https://github.com/yarden2012/rolo"
+	},
+	"license": "MIT",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"io.github.yarden2012.lungecounter.LungeCounterClient"
+		]
+	},
+	"mixins": [
+		"lungecounter.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.1.2",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

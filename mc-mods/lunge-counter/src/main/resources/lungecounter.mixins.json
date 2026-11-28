@@ -1,0 +1,14 @@
+{
+	"required": true,
+	"package": "io.github.yarden2012.lungecounter.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"FoodDataAccessor"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

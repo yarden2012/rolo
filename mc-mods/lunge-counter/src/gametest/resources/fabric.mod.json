@@ -1,0 +1,15 @@
+{
+	"schemaVersion": 1,
+	"id": "lungecounter-gametest",
+	"version": "1.0.0",
+	"name": "Lunge Counter Gametest",
+	"environment": "client",
+	"entrypoints": {
+		"fabric-client-gametest": [
+			"io.github.yarden2012.lungecounter.LungeCounterGameTest"
+		]
+	},
+	"depends": {
+		"lungecounter": "*"
+	}
+}

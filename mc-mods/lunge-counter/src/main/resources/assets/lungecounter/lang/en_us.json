@@ -1,0 +1,5 @@
+{
+	"hud.lungecounter.count": "Lunges: %s",
+	"hud.lungecounter.in_water": "Lunges: %s (water)",
+	"hud.lungecounter.gliding": "Lunges: %s (gliding)"
+}
