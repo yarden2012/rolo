@@ -1,7 +1,7 @@
 # Rolo Mods site
 
 A one-page download site for everything in `mc-mods/` and `texture-packs/`:
-Lunge Counter, Mode Switcher and the Rolo PvP Pack. It has a numbered index (press 1, 2 or 3),
+Lunge Counter, Mode Switcher and the Rolo Pack. It has a numbered index (press 1, 2 or 3),
 a "which Minecraft version do you play?" filter, and install steps.
 
 It's a single static file, `index.html`, with no build step and no images.
@@ -23,7 +23,7 @@ The download buttons link to the files on the `main` branch of this repo:
 | ------------- | ---- |
 | Lunge Counter | `mc-mods/lunge-counter/dist/lunge-counter-1.1.0.jar` |
 | Mode Switcher | `mc-mods/mode-switcher/dist/mode-switcher-1.0.0.jar` |
-| Rolo PvP Pack | `texture-packs/rolo-pvp-pack-1.21.11.zip` |
+| Rolo Pack     | `texture-packs/rolo_pack.zip` |
 
 ## When you release a new version
 

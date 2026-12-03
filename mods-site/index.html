@@ -8,11 +8,11 @@
 <title>Rolo Mods</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <!-- head-only -->
-<meta name="description" content="Lunge Counter, Mode Switcher and the Rolo PvP Pack: two client-side Fabric mods and a HUD resource pack for Minecraft Java Edition 1.21.11, 26.1.2 and 26.3.">
+<meta name="description" content="Lunge Counter, Mode Switcher and the Rolo Pack: two client-side Fabric mods and a resource pack for Minecraft Java Edition 1.21.11 through 26.3.">
 <meta name="theme-color" content="#1F2321">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Rolo Mods">
-<meta property="og:description" content="Two client-side Fabric mods and a HUD resource pack for Minecraft Java Edition.">
+<meta property="og:description" content="Two client-side Fabric mods and a resource pack for Minecraft Java Edition.">
 <!-- /head-only -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -231,7 +231,7 @@ tbody tr:last-child td{border-bottom:0}
     <div class="hero">
       <div class="hero-copy">
         <h1>Rolo Mods</h1>
-        <p class="lede"><strong>Two Fabric mods and a HUD resource pack</strong> for Minecraft Java Edition. All three only change things on your end, so they work on any server.</p>
+        <p class="lede"><strong>Two Fabric mods and a resource pack</strong> for Minecraft Java Edition. All three only change things on your end, so they work on any server.</p>
 
         <div class="picker">
           <span class="picker-label" id="picker-label">I play Minecraft</span>
@@ -241,7 +241,7 @@ tbody tr:last-child td{border-bottom:0}
             <button type="button" id="v-26-1-2" data-version="26.1.2" aria-pressed="false">26.1.2</button>
             <button type="button" id="v-1-21-11" data-version="1.21.11" aria-pressed="false">1.21.11</button>
           </div>
-          <p class="match" id="match" aria-live="polite">Three items, for Minecraft 1.21.11, 26.1.2 and 26.3.</p>
+          <p class="match" id="match" aria-live="polite">Three items, for Minecraft 1.21.11 through 26.3.</p>
         </div>
       </div>
 
@@ -249,7 +249,7 @@ tbody tr:last-child td{border-bottom:0}
         <ol>
           <li><a href="#lunge-counter" data-item="lunge-counter" style="--name:var(--mc-aqua)"><span class="key" aria-hidden="true">1</span><span class="index-name">Lunge Counter</span><span class="index-meta">Fabric mod · 26.3, 26.1.2</span></a></li>
           <li><a href="#mode-switcher" data-item="mode-switcher" style="--name:var(--mc-white)"><span class="key" aria-hidden="true">2</span><span class="index-name">Mode Switcher</span><span class="index-meta">Fabric mod · 1.21.11</span></a></li>
-          <li><a href="#rolo-pvp-pack" data-item="rolo-pvp-pack" style="--name:var(--mc-yellow)"><span class="key" aria-hidden="true">3</span><span class="index-name">Rolo PvP Pack</span><span class="index-meta">Resource pack · 1.21.11</span></a></li>
+          <li><a href="#rolo-pack" data-item="rolo-pack" style="--name:var(--mc-yellow)"><span class="key" aria-hidden="true">3</span><span class="index-name">Rolo Pack</span><span class="index-meta">Resource pack · 26.1 to 26.3</span></a></li>
         </ol>
         <p class="hint">Press <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> to jump to an item.</p>
       </nav>
@@ -357,40 +357,40 @@ tbody tr:last-child td{border-bottom:0}
     </div>
   </article>
 
-  <!-- Rolo PvP Pack -->
-  <article class="item" id="rolo-pvp-pack" tabindex="-1" data-versions="1.21.11" style="--name:var(--mc-yellow)">
+  <!-- Rolo Pack -->
+  <article class="item" id="rolo-pack" tabindex="-1" data-versions="26.3 26.2 26.1.2 26.1.1 26.1" style="--name:var(--mc-yellow)">
     <div class="item-head">
-      <p class="kind">Resource pack · HUD only</p>
-      <h2>Rolo PvP Pack</h2>
-      <p class="pitch">A cleaner, higher-contrast HUD: flat hearts, orange drumsticks, bold armor icons and a bright hotbar selection.</p>
-      <ul class="versions" aria-label="Minecraft versions"><li>1.21.11</li><li class="also">also loads on 1.21.4 and later 1.21 releases</li></ul>
+      <p class="kind">Resource pack · by rolo_63</p>
+      <h2>Rolo Pack</h2>
+      <p class="pitch">Outlined ores that are easy to spot, lower fire, dark menus and a green-strung bow.</p>
+      <ul class="versions" aria-label="Minecraft versions"><li>26.3</li><li>26.2</li><li>26.1.2</li><li class="also">also 26.1 and 26.1.1</li></ul>
       <p class="off-note" hidden></p>
     </div>
-
 
     <div class="item-cols">
       <div class="what">
         <h3>What it changes</h3>
         <ul>
-          <li>Hearts: flat bright red with a dark outline and a small highlight, including the blinking and container versions.</li>
-          <li>Hunger: orange drumsticks with a golden bone, plus the Hunger-effect versions.</li>
-          <li>Armor: bold silver “Y” icons, with half and empty versions.</li>
-          <li>XP bar in dark, muted green. Hotbar with a dark fill, light border and a bright cyan selected slot.</li>
-          <li>Items and blocks keep their vanilla textures.</li>
+          <li>Ores: every ore except coal gets a bright outline, including the deepslate and Nether ores and ancient debris. With OptiFine, the ore spots glow as well.</li>
+          <li>Fire and soul fire burn lower, so they cover less of your screen.</li>
+          <li>Menus: dark, flat buttons and sliders, and retextured inventories and containers (furnaces, anvil, enchanting table, brewing stand, villager trading and more), advancements, the hotbar and the selected-slot frame.</li>
+          <li>Items: a bow with a green string while you draw it, green arrows, and new icons for empty armor and smithing slots.</li>
+          <li>Also retextured: creepers, slimes, axolotls, end crystals, log and stem tops, black concrete, slime blocks, sticky pistons, the spyglass view, the world border and one painting.</li>
         </ul>
       </div>
 
-      <aside class="tip" aria-label="Download Rolo PvP Pack">
-        <p class="tip-name">Rolo PvP Pack</p>
-        <p class="tip-file">rolo-pvp-pack-1.21.11.zip · 7.3 KB</p>
+      <aside class="tip" aria-label="Download Rolo Pack">
+        <p class="tip-name">Rolo Pack</p>
+        <p class="tip-file">rolo_pack.zip · 387 KB</p>
         <ul>
+          <li>“WE, ARE UNSTABLE! by rolo_63”</li>
           <li>No mod loader needed</li>
           <li>Goes in your <code>resourcepacks</code> folder, still zipped</li>
-          <li>Loads without an “incompatible” warning from 1.21.4 up</li>
+          <li>The glowing ores need <a href="https://optifine.net/">OptiFine</a>; everything else works in plain Minecraft</li>
         </ul>
-        <p class="tip-id">pack_format 69</p>
+        <p class="tip-id">pack_format 84 to 97</p>
         <div class="tip-actions">
-          <a class="btn" href="https://github.com/yarden2012/rolo/raw/main/texture-packs/rolo-pvp-pack-1.21.11.zip">Download .zip</a>
+          <a class="btn" href="https://github.com/yarden2012/rolo/raw/main/texture-packs/rolo_pack.zip">Download .zip</a>
           <a href="https://github.com/yarden2012/rolo/tree/main/texture-packs">Source and readme</a>
         </div>
       </aside>
@@ -488,7 +488,7 @@ tbody tr:last-child td{border-bottom:0}
       if (ok) fits.push(name);
     });
     if (version === "all") {
-      match.textContent = "Three items, for Minecraft 1.21.11, 26.1.2 and 26.3.";
+      match.textContent = "Three items, for Minecraft 1.21.11 through 26.3.";
     } else {
       match.innerHTML = "";
       match.append("Works on " + version + ": ");
