@@ -134,6 +134,19 @@ section{padding-block:72px; border-top:1px solid var(--rule)}
 .sec-head h2{font-size:clamp(30px, 4vw, 42px)}
 .sec-head p{color:var(--muted)}
 
+.popup-shot{
+  position:relative; width:min(360px, 100%); height:auto; border-radius:16px; display:block;
+  box-shadow:0 30px 60px -20px rgba(30,20,10,.45), 0 0 0 1px rgba(0,0,0,.12);
+}
+
+/* Screenshots */
+.shots{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:20px}
+.shots figure{display:grid; gap:12px; align-content:start}
+.shots img{width:100%; height:auto; border-radius:14px; border:1px solid var(--rule); box-shadow:0 18px 40px -24px rgba(30,20,10,.35); display:block}
+.shots figcaption{font-size:15px; color:var(--muted)}
+.shots figcaption strong{color:var(--ink)}
+@media (max-width:860px){ .shots{grid-template-columns:minmax(0,1fr)} }
+
 /* Features */
 .features{display:grid; grid-template-columns:repeat(3, 1fr); gap:20px}
 .feature{background:var(--surface); border:1px solid var(--rule); border-radius:18px; padding:26px; display:grid; gap:12px; align-content:start}
@@ -237,7 +250,7 @@ footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12
     <div class="hero-copy">
       <p class="eyebrow">Android &middot; Arch Linux &middot; Flatpak</p>
       <h1>Say it once. <em>Get reminded</em> on time.</h1>
-      <p class="lede">Tell Rolo what to remember and when, in your own words. Start a timer on your PC with one keyboard shortcut, or set one from your phone and have it ring on your desktop.</p>
+      <p class="lede">Type what to remember and when, in your own words, and the app sets the reminder. Start a timer on your PC with one keyboard shortcut, or set one from your phone and have it ring on your desktop.</p>
       <div class="ctas">
         <a class="btn" href="#install" data-tab="linux">Get it for Linux</a>
         <a class="btn ghost" href="#install" data-tab="android">Get it for Android</a>
@@ -246,15 +259,7 @@ footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12
     </div>
 
     <figure class="stage" aria-label="The quick timer window that opens from the keyboard shortcut">
-      <div class="popup" aria-hidden="true">
-        <div class="popup-bar"><span>Quick timer</span><span class="dots"><i></i><i></i></span></div>
-        <div class="popup-body">
-          <p class="popup-q">How many minutes?</p>
-          <div class="field"><b>25</b><i class="caret"></i><span>min</span></div>
-          <div class="presets"><span>5</span><span>10</span><span>15</span><span class="on">25</span><span>45</span></div>
-          <div class="popup-foot"><span><kbd>Enter</kbd> start</span><span><kbd>Esc</kbd> close</span></div>
-        </div>
-      </div>
+      <img class="popup-shot" src="img/quick-timer.png" width="400" height="400" alt="The Quick timer window: How many minutes? with 15 typed in, preset buttons from 1 minute to 1 hour, an optional label, and Cancel and Start buttons.">
       <figcaption class="shortcut">Press <kbd>Super</kbd>+<kbd>Alt</kbd>+<kbd>T</kbd> from anywhere</figcaption>
     </figure>
   </div>
@@ -271,7 +276,7 @@ footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>
           </span>
           <h3>Reminders in plain words</h3>
-          <p>Type it or say it the way you'd tell a friend. Rolo picks out the what and the when, including repeats.</p>
+          <p>Type or say it in everyday words. The app picks out what and when, including repeats, and sets the reminder.</p>
           <p class="say"><q>Call mom tomorrow at 5pm</q><small>Reminder set for tomorrow, 17:00</small></p>
         </article>
         <article class="feature">
@@ -296,6 +301,29 @@ footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12
         <li>Repeating alarms</li>
         <li>Runs in the background on Linux and can start at login</li>
       </ul>
+    </div>
+  </section>
+
+  <section id="screens">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Screenshots</p>
+        <h2>What it looks like</h2>
+      </div>
+      <div class="shots">
+        <figure>
+          <img src="img/reminders.png" width="920" height="680" loading="lazy" alt="The Reminders tab: a Remind me to box at the top and a list of upcoming reminders, some one-off and some repeating every weekday, Sunday or month.">
+          <figcaption><strong>Reminders.</strong> Type it in plain words; repeating ones show how often.</figcaption>
+        </figure>
+        <figure>
+          <img src="img/timers.png" width="920" height="680" loading="lazy" alt="The Timers tab: one-tap buttons from 1 minute to 1 hour, and three running timers with pause, plus one minute and cancel buttons. One timer says from Pixel 9.">
+          <figcaption><strong>Timers.</strong> One-tap presets, pause and +1 min. Timers sent from your phone say so.</figcaption>
+        </figure>
+        <figure>
+          <img src="img/phones.png" width="920" height="680" loading="lazy" alt="The Pair a phone window on the PC: a QR code, a one-time code, and the PC's name and address.">
+          <figcaption><strong>Pairing.</strong> Scan the QR code, or type the one-time code on the phone.</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
@@ -362,8 +390,10 @@ footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12
             <span class="n">3</span>
             <h3>Install it</h3>
             <div class="body">
-              <p>Run this in the folder you downloaded to.</p>
-              <div class="cmd"><pre><span class="p">$ </span>flatpak install --user rolo-reminders.flatpak</pre><button class="copy" type="button">Copy</button></div>
+              <p>Add Flathub so Flatpak can fetch the runtime the app needs (safe to run even if you already have it):</p>
+              <div class="cmd"><pre><span class="p">$ </span>flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo</pre><button class="copy" type="button">Copy</button></div>
+              <p>Then, in the folder you downloaded to:</p>
+              <div class="cmd"><pre><span class="p">$ </span>flatpak install --user ./rolo-reminders.flatpak</pre><button class="copy" type="button">Copy</button></div>
               <p>Then open it from your app menu, or run:</p>
               <div class="cmd"><pre><span class="p">$ </span>flatpak run io.github.yarden2012.RoloReminders</pre><button class="copy" type="button">Copy</button></div>
             </div>
@@ -372,8 +402,10 @@ footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12
             <span class="n">4</span>
             <h3>Set up the quick-timer shortcut</h3>
             <div class="body">
-              <p>On first launch the app asks your desktop to register <kbd>Super</kbd>+<kbd>Alt</kbd>+<kbd>T</kbd>. KDE Plasma 6, GNOME 48 or newer, and Hyprland show a prompt; accept it. You can change the keys there too.</p>
-              <p class="alt">If no prompt appears on your desktop, add a custom shortcut in your desktop or window manager settings that runs:</p>
+              <p>On first launch the app asks your desktop to register <kbd>Super</kbd>+<kbd>Alt</kbd>+<kbd>T</kbd>. KDE Plasma 6 and GNOME 48 or newer show a prompt; accept it. You can change the keys there too.</p>
+              <p class="alt">On Hyprland, add this line to <code>hyprland.conf</code>:</p>
+              <div class="cmd"><pre>bind = SUPER ALT, T, exec, flatpak run io.github.yarden2012.RoloReminders --quick-timer</pre><button class="copy" type="button">Copy</button></div>
+              <p class="alt">On any other desktop, add a custom shortcut in your settings that runs:</p>
               <div class="cmd"><pre>flatpak run io.github.yarden2012.RoloReminders --quick-timer</pre><button class="copy" type="button">Copy</button></div>
             </div>
           </li>
@@ -425,7 +457,7 @@ footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12
       <div class="faq">
         <details>
           <summary>Does the shortcut work on Wayland?</summary>
-          <p>Yes, on desktops that support global shortcuts for Flatpak apps: KDE Plasma 6, GNOME 48 or newer, and Hyprland. Elsewhere, add a custom shortcut that runs the <code>--quick-timer</code> command shown in the install steps.</p>
+          <p>Yes, on desktops that support global shortcuts for Flatpak apps: KDE Plasma 6 and GNOME 48 or newer. On Hyprland, bind it in <code>hyprland.conf</code>. Elsewhere, add a custom shortcut that runs the <code>--quick-timer</code> command shown in the install steps.</p>
         </details>
         <details>
           <summary>Do I need an account?</summary>
@@ -437,7 +469,7 @@ footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12
         </details>
         <details>
           <summary>Will a PC timer still ring if I close the window?</summary>
-          <p>Yes. Rolo keeps running in the background, so timers and alarms ring even with the main window closed.</p>
+          <p>Yes. The app keeps running in the background, so timers and alarms ring even with the main window closed.</p>
         </details>
         <details>
           <summary>Can I use it on Linux without the phone app?</summary>

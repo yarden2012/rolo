@@ -30,3 +30,5 @@ These are written into `index.html`. Update them if the app changes:
 
 These match the app in `rolo-reminders/`. Both download buttons open the repo's releases filtered to
 `reminders-v` tags, since the repo also publishes pkgfind releases.
+
+`img/` holds copies of the app screenshots from `rolo-reminders/flatpak/screenshots/`. Netlify only publishes this folder, so copy new screenshots here when they change.
