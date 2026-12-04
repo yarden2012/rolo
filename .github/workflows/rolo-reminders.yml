@@ -30,7 +30,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - uses: subosito/flutter-action@v2
         with:
@@ -51,9 +51,9 @@ jobs:
       # reinstall instead of an update). See rolo-reminders/README.md.
       HAS_KEYSTORE: ${{ secrets.ROLO_KEYSTORE_BASE64 != '' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "21"
@@ -94,7 +94,7 @@ jobs:
     needs: test
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Install build tools
         run: |
@@ -117,12 +117,24 @@ jobs:
           tar -C build/linux/x64/release --transform 's,^bundle,rolo-reminders,' \
             -czf "$GITHUB_WORKSPACE/rolo-reminders-linux-x64.tar.gz" bundle
 
-      - name: Build the Flatpak
+      - name: Install the GNOME runtime and SDK
         run: |
           flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-          flatpak-builder --user --install-deps-from=flathub --force-clean \
-            --disable-rofiles-fuse --repo=build/flatpak-repo build/flatpak \
-            flatpak/$APP_ID.yml
+          # Flathub sometimes answers 503 when it is busy, so try a few times.
+          for attempt in 1 2 3 4 5; do
+            if flatpak install --user -y --noninteractive flathub \
+                org.gnome.Platform//51 org.gnome.Sdk//51; then
+              exit 0
+            fi
+            echo "Flathub download failed (attempt $attempt), trying again in $((attempt * 30)) s"
+            sleep $((attempt * 30))
+          done
+          exit 1
+
+      - name: Build the Flatpak
+        run: |
+          flatpak-builder --user --force-clean --disable-rofiles-fuse \
+            --repo=build/flatpak-repo build/flatpak flatpak/$APP_ID.yml
           flatpak build-bundle build/flatpak-repo "$GITHUB_WORKSPACE/rolo-reminders.flatpak" \
             $APP_ID --runtime-repo=https://dl.flathub.org/repo/flathub.flatpakrepo
 
