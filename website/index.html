@@ -170,6 +170,10 @@ section{padding-block:72px; border-top:1px solid var(--rule)}
 }
 .note{margin-top:36px; padding:16px 18px; border-radius:12px; background:var(--surface); border:1px solid var(--rule); font-size:15px; color:var(--muted)}
 .note strong{color:var(--ink)}
+.note{display:grid; grid-template-columns:minmax(0,1fr); gap:10px}
+.also{list-style:none; padding:0; margin:24px 0 0; display:flex; flex-wrap:wrap; gap:10px}
+.also li{font-size:15px; padding:8px 14px; border-radius:999px; border:1px solid var(--rule); background:var(--surface); color:var(--muted)}
+.also q{quotes:"\201C" "\201D"; color:var(--ink)}
 
 /* Install */
 .tabs{display:inline-flex; gap:4px; padding:4px; border-radius:999px; background:var(--surface); border:1px solid var(--rule); margin-bottom:28px}
@@ -238,7 +242,7 @@ footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12
         <a class="btn" href="#install" data-tab="linux">Get it for Linux</a>
         <a class="btn ghost" href="#install" data-tab="android">Get it for Android</a>
       </div>
-      <p class="platforms">Free and open source. Works on any Linux desktop with Flatpak.</p>
+      <p class="platforms">Free, no account needed. Works on any Linux desktop with Flatpak.</p>
     </div>
 
     <figure class="stage" aria-label="The quick timer window that opens from the keyboard shortcut">
@@ -267,15 +271,15 @@ footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>
           </span>
           <h3>Reminders in plain words</h3>
-          <p>Type it the way you'd say it. Rolo picks out the what and the when, and reminds you at that time.</p>
-          <p class="say"><q>Call mom tomorrow at 6pm</q><small>Reminder set for tomorrow, 18:00</small></p>
+          <p>Type it or say it the way you'd tell a friend. Rolo picks out the what and the when, including repeats.</p>
+          <p class="say"><q>Call mom tomorrow at 5pm</q><small>Reminder set for tomorrow, 17:00</small></p>
         </article>
         <article class="feature">
           <span class="icon" aria-hidden="true">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h1M10 10h1M14 10h1M18 10h0M7 14h10"/></svg>
           </span>
           <h3>A timer from any window</h3>
-          <p>On Linux, one keyboard shortcut opens a small window that asks how many minutes. Type a number, press Enter, and get back to work.</p>
+          <p>On Linux, one keyboard shortcut opens a small window that asks how many minutes. Type a number, press Enter, and get back to work. Pause it or add a minute any time.</p>
           <p class="say"><kbd>Super</kbd>+<kbd>Alt</kbd>+<kbd>T</kbd> &rarr; <code>10</code> &rarr; <kbd>Enter</kbd><small>Timer: 10 minutes</small></p>
         </article>
         <article class="feature">
@@ -283,10 +287,15 @@ footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="14" rx="1.5"/><rect x="13" y="7" width="9" height="8" rx="1"/><path d="M15 19h5M10 11h3"/></svg>
           </span>
           <h3>Send timers to your PC</h3>
-          <p>Set a timer or an alarm on your phone and choose to ring it on your PC. Handy when the phone is in another room.</p>
+          <p>Set a timer, alarm or reminder on your phone and have it ring on your PC. You can see and cancel what's running there from the phone too.</p>
           <p class="say"><q>Alarm 7:30 on my desktop</q><small>Sent to arch-desktop</small></p>
         </article>
       </div>
+      <ul class="also">
+        <li>Repeating reminders: <q>every weekday at 7 standup</q></li>
+        <li>Repeating alarms</li>
+        <li>Runs in the background on Linux and can start at login</li>
+      </ul>
     </div>
   </section>
 
@@ -300,18 +309,21 @@ footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12
       <ol class="flow">
         <li>
           <h3>Open pairing on the PC</h3>
-          <p>In the desktop app, go to <strong>Devices</strong> and choose <strong>Pair a phone</strong>. A QR code appears.</p>
+          <p>In the desktop app, go to <strong>Devices</strong> and choose <strong>Pair a phone</strong>. It shows a QR code, the PC's address and a one-time code.</p>
         </li>
         <li>
           <h3>Scan it with your phone</h3>
-          <p>In the Android app, tap <strong>Add PC</strong> and scan the code. Both devices need to be on the same Wi-Fi.</p>
+          <p>In the Android app, tap <strong>Add PC</strong> and scan the QR code. Or pick your PC from the list of ones found on your network and type the one-time code. Both need to be on the same Wi-Fi.</p>
         </li>
         <li>
-          <h3>Send a timer or an alarm</h3>
-          <p>When you set one on the phone, pick your PC as where it rings. It shows up on the desktop right away.</p>
+          <h3>Send timers, alarms and reminders</h3>
+          <p>When you set one on the phone, pick your PC as where it rings. It shows up on the desktop right away, and you can cancel it from the phone.</p>
         </li>
       </ol>
-      <p class="note"><strong>Firewall on?</strong> The PC app listens on your local network only. If you use <code>ufw</code> or <code>firewalld</code>, allow the port shown on the pairing screen.</p>
+      <div class="note"><p><strong>Firewall on?</strong> The PC app only listens on your local network, on port <code>47823</code> (TCP and UDP). If you use a firewall, allow that port:</p>
+        <div class="cmd"><pre><span class="p">$ </span>sudo ufw allow 47823</pre><button class="copy" type="button">Copy</button></div>
+        <div class="cmd"><pre><span class="p">$ </span>sudo firewall-cmd --permanent --add-port=47823/tcp --add-port=47823/udp &amp;&amp; sudo firewall-cmd --reload</pre><button class="copy" type="button">Copy</button></div>
+      </div>
     </div>
   </section>
 
@@ -342,8 +354,8 @@ footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12
             <span class="n">2</span>
             <h3>Download the app</h3>
             <div class="body">
-              <p>Get the latest <code>.flatpak</code> file from the releases page.</p>
-              <p><a class="btn" href="https://github.com/yarden2012/rolo/releases/latest">Download for Linux</a></p>
+              <p>Get <code>rolo-reminders.flatpak</code> from the newest Rolo Reminders release.</p>
+              <p><a class="btn" href="https://github.com/yarden2012/rolo/releases?q=reminders-v&amp;expanded=true">Download for Linux</a></p>
             </div>
           </li>
           <li>
@@ -360,8 +372,8 @@ footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12
             <span class="n">4</span>
             <h3>Set up the quick-timer shortcut</h3>
             <div class="body">
-              <p>On first launch the app asks your desktop to register <kbd>Super</kbd>+<kbd>Alt</kbd>+<kbd>T</kbd>. KDE Plasma and recent GNOME show a prompt; accept it. You can change the keys there too.</p>
-              <p class="alt">If no prompt appears (some window managers like i3, Sway or Hyprland), bind any key to this command in your WM config:</p>
+              <p>On first launch the app asks your desktop to register <kbd>Super</kbd>+<kbd>Alt</kbd>+<kbd>T</kbd>. KDE Plasma 6, GNOME 48 or newer, and Hyprland show a prompt; accept it. You can change the keys there too.</p>
+              <p class="alt">If no prompt appears on your desktop, add a custom shortcut in your desktop or window manager settings that runs:</p>
               <div class="cmd"><pre>flatpak run io.github.yarden2012.RoloReminders --quick-timer</pre><button class="copy" type="button">Copy</button></div>
             </div>
           </li>
@@ -374,8 +386,8 @@ footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12
             <span class="n">1</span>
             <h3>Download the APK</h3>
             <div class="body">
-              <p>Open this page on your phone and download the latest <code>.apk</code> from the releases page.</p>
-              <p><a class="btn" href="https://github.com/yarden2012/rolo/releases/latest">Download for Android</a></p>
+              <p>Open this page on your phone and get <code>rolo-reminders.apk</code> from the newest Rolo Reminders release.</p>
+              <p><a class="btn" href="https://github.com/yarden2012/rolo/releases?q=reminders-v&amp;expanded=true">Download for Android</a></p>
             </div>
           </li>
           <li>
@@ -413,11 +425,15 @@ footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12
       <div class="faq">
         <details>
           <summary>Does the shortcut work on Wayland?</summary>
-          <p>Yes, on desktops that support global shortcuts for Flatpak apps (KDE Plasma, and GNOME 48 or newer). On other compositors, bind the <code>--quick-timer</code> command shown in the install steps.</p>
+          <p>Yes, on desktops that support global shortcuts for Flatpak apps: KDE Plasma 6, GNOME 48 or newer, and Hyprland. Elsewhere, add a custom shortcut that runs the <code>--quick-timer</code> command shown in the install steps.</p>
         </details>
         <details>
           <summary>Do I need an account?</summary>
           <p>No. Reminders stay on your devices, and the phone talks to the PC directly over your local network.</p>
+        </details>
+        <details>
+          <summary>Can someone else on my Wi-Fi set timers on my PC?</summary>
+          <p>No. Only phones you've paired can. Each paired phone gets its own key, and the PC ignores requests that aren't signed with one.</p>
         </details>
         <details>
           <summary>Will a PC timer still ring if I close the window?</summary>

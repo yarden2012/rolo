@@ -20,10 +20,12 @@ These are written into `index.html`. Update them if the app changes:
 | --- | --- |
 | App name | Rolo Reminders |
 | Flatpak app ID | `io.github.yarden2012.RoloReminders` |
-| Flatpak bundle file | `rolo-reminders.flatpak` (from GitHub Releases) |
-| Android download | `.apk` from GitHub Releases |
+| Flatpak bundle file | `rolo-reminders.flatpak` (GitHub Release tagged `reminders-v*`) |
+| Android download | `rolo-reminders.apk` (same release) |
 | Quick-timer shortcut | Super+Alt+T |
 | Quick-timer command | `flatpak run io.github.yarden2012.RoloReminders --quick-timer` |
-| Pairing | QR code in the desktop app, same Wi-Fi |
+| Pairing | QR code or one-time code from Devices > Pair a phone, same Wi-Fi |
+| Network port | 47823, TCP and UDP (firewall note) |
 
-Both download buttons point to `https://github.com/yarden2012/rolo/releases/latest`.
+These match the app in `rolo-reminders/`. Both download buttons open the repo's releases filtered to
+`reminders-v` tags, since the repo also publishes pkgfind releases.
