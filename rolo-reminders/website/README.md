@@ -5,11 +5,13 @@ install steps for Linux (Flatpak, with Arch commands) and Android, and a short F
 
 It's a single static file, `index.html`, with no build step. Open it in a browser to preview.
 
-## Where it's online
+## Putting it online
 
-It's part of the Rolo Mods Netlify site (base directory `mods-site`), so it's served at
-**https://rolo-mods.netlify.app/reminders/**. Pushing a change to this folder on `main` redeploys it;
-there's nothing else to set up.
+It's its own Netlify site, separate from pkgfind and Rolo Mods. In Netlify: **Add new site >
+Import an existing project > GitHub > yarden2012/rolo**, then set **Branch** to `main`,
+**Base directory** to `rolo-reminders/website`, and leave the build command empty.
+`netlify.toml` here sets the publish folder. After that, every push to `main` that changes this
+folder redeploys it.
 
 ## Details to keep in sync with the app
 
