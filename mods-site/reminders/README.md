@@ -5,12 +5,11 @@ install steps for Linux (Flatpak, with Arch commands) and Android, and a short F
 
 It's a single static file, `index.html`, with no build step. Open it in a browser to preview.
 
-## Putting it online
+## Where it's online
 
-**Netlify**: add a new site from this repo and set **Base directory** to `website`.
-Leave the build command empty; `website/netlify.toml` sets the publish folder.
-
-**GitHub Pages** also works: publish the `website` folder.
+It's part of the Rolo Mods Netlify site (base directory `mods-site`), so it's served at
+**https://rolo-mods.netlify.app/reminders/**. Pushing a change to this folder on `main` redeploys it;
+there's nothing else to set up.
 
 ## Details to keep in sync with the app
 

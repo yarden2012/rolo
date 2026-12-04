@@ -5,6 +5,9 @@ Lunge Counter, Mode Switcher and the Rolo Pack. It has a numbered index (press 1
 a "which Minecraft version do you play?" filter, and install steps.
 
 It's a single static file, `index.html`, with no build step and no images.
+
+The Rolo Reminders app page lives in `reminders/` and is served at `/reminders/` on the same site
+(see `reminders/README.md`).
 Open it in a browser to preview it.
 
 ## Putting it online
