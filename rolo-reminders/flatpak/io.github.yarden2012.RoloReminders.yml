@@ -1,0 +1,57 @@
+# Flatpak manifest for Rolo Reminders.
+#
+# Packs the Flutter Linux build (build/linux/x64/release/bundle) into a
+# Flatpak. Build that first, from the rolo-reminders folder:
+#
+#   flutter build linux --release
+#   flatpak-builder --user --install-deps-from=flathub --force-clean \
+#     --repo=build/flatpak-repo build/flatpak flatpak/io.github.yarden2012.RoloReminders.yml
+#   flatpak build-bundle build/flatpak-repo rolo-reminders.flatpak io.github.yarden2012.RoloReminders
+#
+# The GitHub workflow does the same and attaches rolo-reminders.flatpak to
+# each release.
+app-id: io.github.yarden2012.RoloReminders
+runtime: org.gnome.Platform
+runtime-version: "51"
+sdk: org.gnome.Sdk
+command: rolo-reminders
+
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  # Alarm and timer sounds.
+  - --socket=pulseaudio
+  # Paired phones reach Rolo over the local network (TCP and UDP port 47823).
+  - --share=network
+  # Reminder, alarm and timer notifications, with Snooze and Stop buttons.
+  - --talk-name=org.freedesktop.Notifications
+
+modules:
+  - name: rolo-reminders
+    buildsystem: simple
+    build-commands:
+      - mkdir -p /app/lib /app/bin
+      - cp -a bundle /app/lib/rolo-reminders
+      - ln -s ../lib/rolo-reminders/rolo-reminders /app/bin/rolo-reminders
+      - install -Dm644 io.github.yarden2012.RoloReminders.desktop
+        /app/share/applications/io.github.yarden2012.RoloReminders.desktop
+      - install -Dm644 io.github.yarden2012.RoloReminders.metainfo.xml
+        /app/share/metainfo/io.github.yarden2012.RoloReminders.metainfo.xml
+      - install -Dm644 rolo.svg
+        /app/share/icons/hicolor/scalable/apps/io.github.yarden2012.RoloReminders.svg
+      - install -Dm644 rolo.png
+        /app/share/icons/hicolor/256x256/apps/io.github.yarden2012.RoloReminders.png
+    sources:
+      - type: dir
+        path: ../build/linux/x64/release/bundle
+        dest: bundle
+      - type: file
+        path: io.github.yarden2012.RoloReminders.desktop
+      - type: file
+        path: io.github.yarden2012.RoloReminders.metainfo.xml
+      - type: file
+        path: ../assets/icon/rolo.svg
+      - type: file
+        path: ../assets/icon/rolo.png

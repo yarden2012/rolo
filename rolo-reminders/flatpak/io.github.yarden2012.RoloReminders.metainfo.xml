@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.yarden2012.RoloReminders</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <name>Rolo Reminders</name>
+  <summary>Reminders, timers and alarms you can set from your phone</summary>
+
+  <developer id="io.github.yarden2012">
+    <name>yarden2012</name>
+  </developer>
+
+  <description>
+    <p>
+      Rolo keeps track of what you need to remember. Type a reminder the way
+      you would say it, like "call mom tomorrow at 5pm" or "water the plants
+      every Sunday at 10", and Rolo works out when to remind you.
+    </p>
+    <ul>
+      <li>Reminders in plain words, once or repeating</li>
+      <li>Countdown timers with pause, restart and one more minute</li>
+      <li>Alarms for chosen weekdays, with snooze</li>
+      <li>A keyboard shortcut (Super+Alt+T) that opens a small "How many minutes?" box from anywhere</li>
+      <li>Rolo for Android can set timers, alarms and reminders on this PC, and see or stop them</li>
+    </ul>
+    <p>
+      The phone and the PC talk directly over your own Wi-Fi. There is no
+      account and nothing goes through the internet.
+    </p>
+  </description>
+
+  <launchable type="desktop-id">io.github.yarden2012.RoloReminders.desktop</launchable>
+
+  <url type="homepage">https://github.com/yarden2012/rolo/tree/main/rolo-reminders</url>
+  <url type="bugtracker">https://github.com/yarden2012/rolo/issues</url>
+  <url type="vcs-browser">https://github.com/yarden2012/rolo</url>
+
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/yarden2012/rolo/main/rolo-reminders/flatpak/screenshots/reminders.png</image>
+      <caption>Reminders typed in plain words</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/yarden2012/rolo/main/rolo-reminders/flatpak/screenshots/quick-timer.png</image>
+      <caption>The quick-timer box, opened with a keyboard shortcut</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/yarden2012/rolo/main/rolo-reminders/flatpak/screenshots/timers.png</image>
+      <caption>Timers, including one set from a phone</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/yarden2012/rolo/main/rolo-reminders/flatpak/screenshots/phones.png</image>
+      <caption>Pairing a phone</caption>
+    </screenshot>
+  </screenshots>
+
+  <categories>
+    <category>Utility</category>
+    <category>Clock</category>
+  </categories>
+
+  <keywords>
+    <keyword>reminder</keyword>
+    <keyword>timer</keyword>
+    <keyword>alarm</keyword>
+    <keyword>countdown</keyword>
+    <keyword>todo</keyword>
+  </keywords>
+
+  <provides>
+    <binary>rolo-reminders</binary>
+  </provides>
+
+  <requires>
+    <display_length compare="ge">360</display_length>
+  </requires>
+  <supports>
+    <control>keyboard</control>
+    <control>pointing</control>
+  </supports>
+
+  <content_rating type="oars-1.1"/>
+
+  <releases>
+    <release version="1.0.0" date="2026-12-04">
+      <description>
+        <p>First release.</p>
+      </description>
+    </release>
+  </releases>
+</component>

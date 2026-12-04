@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Status bar icon: a bell. Android draws it in one colour. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="340"
+    android:viewportHeight="340">
+    <group
+        android:translateX="-86"
+        android:translateY="-90">
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M236,118a20,20 0,1 0,40 0a20,20 0,1 0,-40 0Z" />
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M256,128C190,128 156,176 156,236V300L128,342C121,353 128,366 141,366H371C384,366 391,353 384,342L356,300V236C356,176 322,128 256,128Z" />
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M216,384H296C296,406 278,422 256,422C234,422 216,406 216,384Z" />
+    </group>
+</vector>
