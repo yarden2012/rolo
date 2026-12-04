@@ -7,7 +7,7 @@ It's a single static file, `index.html`, with no build step. Open it in a browse
 
 ## Putting it online
 
-It's its own Netlify site, separate from pkgfind and Rolo Mods. In Netlify: **Add new site >
+Live at **https://rolo-reminders.netlify.app**. It's its own Netlify site, separate from pkgfind and Rolo Mods. In Netlify: **Add new site >
 Import an existing project > GitHub > yarden2012/rolo**, then set **Branch** to `main`,
 **Base directory** to `rolo-reminders/website`, and leave the build command empty.
 `netlify.toml` here sets the publish folder. After that, every push to `main` that changes this
