@@ -25,7 +25,7 @@ These are written into `index.html`. Update them if the app changes:
 | Android download | `rolo-reminders.apk` (same release) |
 | Quick-timer shortcut | Super+Alt+T |
 | Quick-timer command | `flatpak run io.github.yarden2012.RoloReminders --quick-timer` |
-| Pairing | QR code or one-time code from Devices > Pair a phone, same Wi-Fi |
+| Pairing | QR code or one-time code from Phones > Pair a phone (PC), Computers > Add a computer (phone), same Wi-Fi |
 | Network port | 47823, TCP and UDP (firewall note) |
 
 These match the app in `rolo-reminders/`. Both download buttons open the repo's releases filtered to
