@@ -135,7 +135,7 @@ class _ScanTabState extends State<_ScanTab> {
       if (raw == null || raw == _last) continue;
       final invite = PairingInvite.parse(raw);
       if (invite == null) {
-        context.toast("That isn't a Rolo pairing code.");
+        context.toast("That isn't a pairing code from Rolo Reminders.");
         _last = raw;
         continue;
       }
@@ -174,8 +174,8 @@ class _ScanTabState extends State<_ScanTab> {
               borderRadius: BorderRadius.circular(16),
             ),
             child: const Text(
-              'On your PC, open Rolo > Phones > Pair a phone, then point the '
-              'camera at the code.',
+              'On your PC, open the app, go to Phones > Pair a phone, then point '
+              'the camera at the code.',
               textAlign: TextAlign.center,
               style: TextStyle(color: Colors.white),
             ),
@@ -279,7 +279,7 @@ class _TypeTabState extends State<_TypeTab> {
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 8),
             child: Text(
-              'None found. Make sure Rolo is running on the PC with phone '
+              'None found. Make sure the app is running on the PC with phone '
               'control on, or enter its address below.',
               style: context.text.bodySmall,
             ),

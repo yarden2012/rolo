@@ -124,7 +124,7 @@ class _LinuxSettings extends StatelessWidget {
           title: const Text('Keep running when the window is closed'),
           subtitle: const Text(
             'Reminders, timers, the shortcut and your phone only work while '
-            'Rolo runs.',
+            'the app is running.',
           ),
           value: settings.keepRunningInBackground,
           onChanged: (v) => settings.keepRunningInBackground = v,
@@ -362,7 +362,7 @@ class _AndroidPermissionsState extends State<_AndroidPermissions>
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
           child: Text(
-            'If alerts arrive late, set Rolo\'s battery usage to '
+            'If alerts arrive late, set this app\'s battery usage to '
             '"Unrestricted" in Android\'s app settings.',
             style: context.text.bodySmall,
           ),

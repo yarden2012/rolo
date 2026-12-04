@@ -131,7 +131,7 @@ class _PairPhoneDialogState extends State<_PairPhoneDialog> {
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(
-            'On your phone, open Rolo, go to Computers, tap "Add a computer" and '
+            'On your phone, open the app, go to Computers, tap "Add a computer" and '
             'scan this code. Both need to be on the same Wi-Fi.',
             textAlign: TextAlign.center,
             style: context.text.bodyMedium,

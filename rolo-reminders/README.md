@@ -7,7 +7,7 @@ Reminders, timers and alarms for Linux and Android. Your phone can set them on y
 </p>
 
 - **Reminders in your own words.** Type "call mom tomorrow at 5pm", "stretch in 20 min" or
-  "every weekday at 7 standup". Rolo works out the time and the repeat. On Android you can
+  "every weekday at 7 standup". The app works out the time and the repeat. On Android you can
   tap the microphone and say it.
 - **Timers.** As many as you like, with pause, +1 minute and one-tap presets.
 - **Alarms.** Once or on chosen weekdays, with snooze.
@@ -16,8 +16,8 @@ Reminders, timers and alarms for Linux and Android. Your phone can set them on y
 - **Your phone sets things on your PC.** Pair them once, then start timers, alarms and reminders
   on the PC from the phone over your Wi-Fi, and see or cancel what's running there.
 - Rings with a full-window alert and a notification. On Android it uses exact alarms, so it
-  rings on time with the app closed and after a restart. On Linux, Rolo keeps running in the
-  background when you close its window and can start at login.
+  rings on time with the app closed and after a restart. On Linux, the app keeps running in the
+  background when you close its window, and it can start at login.
 - No account and no cloud. Everything stays on your devices.
 
 | Quick timer (Linux) | Timers | Pairing a phone |
@@ -58,7 +58,7 @@ To update, install the newer `.flatpak` file the same way. To remove it:
 
 1. On your phone, download `rolo-reminders.apk` and open it. The first time, Android asks you
    to allow installs from your browser or file manager.
-2. Open Rolo and allow notifications. **Settings > Permissions** shows anything still missing.
+2. Open the app and allow notifications. **Settings > Permissions** shows anything still missing.
 
 ### Linux without Flatpak
 
@@ -76,13 +76,13 @@ Press <kbd>Super</kbd>+<kbd>Alt</kbd>+<kbd>T</kbd> anywhere to open the "How man
 Type a length and press <kbd>Enter</kbd>: `15`, `2.5`, `1:30` (minutes:seconds), `90s` or `1h30m`.
 <kbd>Tab</kbd> moves to the label, <kbd>Esc</kbd> closes the box.
 
-The first time Rolo starts, it asks your desktop for the shortcut. KDE Plasma and GNOME 48 or
-newer show a prompt where you can keep the keys or pick others. You can change them later in
-Rolo under **Settings > Quick-timer shortcut**. The shortcut works while Rolo runs, which it does
-in the background after you close its window.
+The first time the app starts, it asks your desktop for the shortcut. KDE Plasma and GNOME 48 or
+newer show a prompt where you can keep the keys or pick others. You can change them later under
+**Settings > Quick-timer shortcut**. The shortcut works while the app is running, which it keeps
+doing in the background after you close its window.
 
 If your desktop doesn't offer that prompt (Hyprland, Sway, i3, Xfce and others), bind any keys
-yourself to this command. It starts Rolo if it isn't running yet.
+yourself to this command. It starts the app if it isn't running yet.
 
 ```sh
 flatpak run io.github.yarden2012.RoloReminders --quick-timer
@@ -100,16 +100,16 @@ and in Sway or i3:
 bindsym Mod4+Mod1+t exec flatpak run io.github.yarden2012.RoloReminders --quick-timer
 ```
 
-Without Flatpak, use the path to `rolo-reminders` instead. Rolo shows the exact command, with a
-copy button, under **Settings > Quick-timer shortcut**.
+Without Flatpak, use the path to `rolo-reminders` instead. The app shows the exact command, with
+a copy button, under **Settings > Quick-timer shortcut**.
 
 ## Pair your phone with your PC
 
 The phone and the PC need to be on the same network.
 
-1. On the PC, open Rolo, go to **Phones** and choose **Pair a phone**. It shows a QR code and a
+1. On the PC, open the app, go to **Phones** and choose **Pair a phone**. It shows a QR code and a
    short code.
-2. On the phone, open Rolo, go to **Computers** and tap **Add a computer**. Scan the QR code, or
+2. On the phone, open the app, go to **Computers** and tap **Add a computer**. Scan the QR code, or
    pick your PC from the list and type the code.
 3. That's it. When you add a timer, alarm or reminder on the phone, the **Set on** row lets you
    send it to the PC. Tap the PC under **Computers** to see what's running there and stop it.
@@ -129,7 +129,7 @@ the phone under **Phones** on the PC.
 
 ## Command line (Linux)
 
-If Rolo is already running, these go to the running copy.
+If the app is already running, these go to the running copy.
 
 ```
 rolo-reminders                      open the window
@@ -153,7 +153,7 @@ Keys in the window:
 | <kbd>Ctrl</kbd>+<kbd>N</kbd> | New reminder |
 | <kbd>Ctrl</kbd>+<kbd>T</kbd> | Quick timer |
 | <kbd>Ctrl</kbd>+<kbd>,</kbd> | Settings |
-| <kbd>Ctrl</kbd>+<kbd>W</kbd> | Close the window (Rolo keeps running) |
+| <kbd>Ctrl</kbd>+<kbd>W</kbd> | Close the window (the app keeps running) |
 | <kbd>Ctrl</kbd>+<kbd>Q</kbd> | Quit |
 
 ## Build it yourself
@@ -206,7 +206,7 @@ git push origin reminders-v1.0.0
 ### Signing the APK
 
 Android only installs an update over an app signed with the same key. Without a key, CI signs
-each APK with a new throwaway key, so you have to uninstall Rolo before installing a newer build.
+each APK with a new throwaway key, so you have to uninstall the app before installing a newer build.
 To sign properly, make a key once:
 
 ```sh
@@ -236,7 +236,7 @@ keyPassword=...
 
 ## Privacy
 
-Rolo has no account, ads or analytics, and it doesn't send your data anywhere. Your reminders,
+The app has no account, ads or analytics, and it doesn't send your data anywhere. Your reminders,
 timers and alarms are saved on each device: on Linux in
 `~/.var/app/io.github.yarden2012.RoloReminders/data/` with Flatpak, or
 `~/.local/share/io.github.yarden2012.RoloReminders/` without it. A paired phone talks to the PC

@@ -133,7 +133,7 @@ class RemoteClient {
         : RemoteException(
             'offline',
             'Could not reach the computer at $host:$port. Check that both are '
-                'on the same Wi-Fi and that Rolo is running on the computer.',
+                'on the same Wi-Fi and that the app is running on the computer.',
           );
   }
 
@@ -144,7 +144,7 @@ class RemoteClient {
     ),
     'not_pairing' => const RemoteException(
       'not_pairing',
-      'Open Phones > "Pair a phone" in Rolo on your computer first.',
+      'Open the app on your computer and choose Phones > "Pair a phone" first.',
     ),
     'too_many_attempts' => const RemoteException(
       'too_many_attempts',
@@ -431,7 +431,7 @@ class RemoteClient {
       throw RemoteException(
         'offline',
         "Couldn't reach $who. Check that it's on, on the same Wi-Fi, and "
-            'running Rolo.',
+            'running the app.',
       );
     } finally {
       client.close(force: true);

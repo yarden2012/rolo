@@ -259,7 +259,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   value: 'quit',
                   child: ListTile(
                     leading: Icon(Icons.power_settings_new),
-                    title: Text('Quit Rolo'),
+                    title: Text('Quit'),
                     subtitle: Text('Reminders stop until you open it again'),
                     trailing: Text('Ctrl+Q'),
                   ),

@@ -28,7 +28,7 @@ abstract final class LinuxBackground {
           DBusDict.stringVariant({
             'handle_token': DBusString(token),
             'reason': const DBusString(
-              'Rolo keeps running so your reminders, timers and alarms go '
+              'The app keeps running so your reminders, timers and alarms go '
               'off, and so your phone can reach it.',
             ),
             'autostart': DBusBoolean(autostart),

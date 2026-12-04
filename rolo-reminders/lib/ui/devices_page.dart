@@ -71,7 +71,7 @@ class _PhoneControlSection extends StatelessWidget {
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        'Install Rolo on your Android phone and pair it. Then '
+                        'Install Rolo Reminders on your Android phone and pair it. Then '
                         'you can set timers, alarms and reminders on this PC '
                         'from the phone, see what is running and stop it.',
                         style: context.text.bodyMedium,
@@ -234,7 +234,7 @@ class _ComputersSection extends StatelessWidget {
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        'Pair with Rolo on your Linux PC to set timers, alarms '
+                        'Pair with the app on your Linux PC to set timers, alarms '
                         'and reminders there. Use the "Set on" buttons on '
                         'each page, or open the PC below.',
                         style: context.text.bodyMedium,

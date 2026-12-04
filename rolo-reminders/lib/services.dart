@@ -337,9 +337,9 @@ class Rolo extends ChangeNotifier {
       _toldAboutBackground = true;
       unawaited(
         presenter.info(
-          'Rolo is still running',
-          'Reminders, timers and alarms will still go off. To stop Rolo, use '
-              'Quit in the menu.',
+          'Still running in the background',
+          'Reminders, timers and alarms will still go off. To stop the app, '
+              'use Quit in the menu.',
         ),
       );
     }

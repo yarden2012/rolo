@@ -32,8 +32,8 @@ constexpr char kChannel[] = "rolo/desktop";
 constexpr char kHelp[] =
     "Usage: rolo-reminders [OPTION...]\n"
     "\n"
-    "Reminders, timers and alarms. If Rolo is already running, the command\n"
-    "goes to the running copy.\n"
+    "Reminders, timers and alarms. If the app is already running, the\n"
+    "command goes to the running copy.\n"
     "\n"
     "  --background        Start hidden, in the background (used at login)\n"
     "  --quick-timer       Open the small \"How many minutes?\" box\n"
@@ -453,7 +453,7 @@ static gboolean my_application_local_command_line(GApplication* application,
       return TRUE;
     }
     if (!g_application_get_is_remote(application)) {
-      g_print("Rolo is not running.\n");
+      g_print("Rolo Reminders is not running.\n");
       *exit_status = 0;
       return TRUE;
     }

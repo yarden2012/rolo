@@ -103,7 +103,7 @@ class RemoteServer extends ChangeNotifier {
     } on SocketException catch (e) {
       _state = ServerState.failed;
       _error = e.osError?.errorCode == 98
-          ? 'Port $port is already in use. Is Rolo already running?'
+          ? 'Port $port is already in use. Is the app already running?'
           : 'Could not listen on port $port: ${e.osError?.message ?? e.message}';
       await _http?.close(force: true);
       _http = null;
