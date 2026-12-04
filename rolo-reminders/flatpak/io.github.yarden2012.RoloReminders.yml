@@ -8,8 +8,9 @@
 #     --repo=build/flatpak-repo build/flatpak flatpak/io.github.yarden2012.RoloReminders.yml
 #   flatpak build-bundle build/flatpak-repo rolo-reminders.flatpak io.github.yarden2012.RoloReminders
 #
-# The GitHub workflow does the same and attaches rolo-reminders.flatpak to
-# each release.
+# flatpak/build-bundle.sh makes the same bundle without flatpak-builder or the
+# GNOME SDK, reading the runtime and permissions from this file. The GitHub
+# workflow uses it and attaches rolo-reminders.flatpak to each release.
 app-id: io.github.yarden2012.RoloReminders
 runtime: org.gnome.Platform
 runtime-version: "51"
@@ -23,7 +24,7 @@ finish-args:
   - --device=dri
   # Alarm and timer sounds.
   - --socket=pulseaudio
-  # Paired phones reach Rolo over the local network (TCP and UDP port 47823).
+  # Paired phones reach the app over the local network (TCP and UDP port 47823).
   - --share=network
   # Reminder, alarm and timer notifications, with Snooze and Stop buttons.
   - --talk-name=org.freedesktop.Notifications

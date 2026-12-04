@@ -181,6 +181,10 @@ flatpak-builder --user --install --install-deps-from=flathub --force-clean \
   build/flatpak flatpak/io.github.yarden2012.RoloReminders.yml
 ```
 
+To get a `.flatpak` file instead, without `flatpak-builder` or the GNOME SDK, run
+`flatpak/build-bundle.sh`. It writes `build/rolo-reminders.flatpak`. This is how CI makes the
+release file.
+
 **Android.** This needs the Android SDK with platform 37 (`sdkmanager "platforms;android-37.0"`).
 
 ```sh
