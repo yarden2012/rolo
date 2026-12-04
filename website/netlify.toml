@@ -1,0 +1,4 @@
+# Netlify config for the Rolo Reminders site (separate from pkgfind and Rolo Mods).
+# Set the site's base directory to "website". Static files only, no build step.
+[build]
+  publish = "."
