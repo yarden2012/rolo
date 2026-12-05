@@ -146,6 +146,10 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           name: Rolo Reminders ${{ github.ref_name }}
+          # The pkgfind page (docs/index.html) downloads from releases/latest,
+          # so this release must not take the repo's "latest" spot.
+          make_latest: "false"
+          fail_on_unmatched_files: true
           files: |
             dist/rolo-reminders.apk
             dist/rolo-reminders.flatpak
@@ -156,17 +160,19 @@ jobs:
             ## Install
 
             ### Linux (Flatpak, including Arch)
+            On Arch, install Flatpak first with `sudo pacman -S flatpak`, then log out and back in once.
             Download **`rolo-reminders.flatpak`** below, then:
             ```sh
+            flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
             flatpak install --user ./rolo-reminders.flatpak
             flatpak run io.github.yarden2012.RoloReminders
             ```
-            On Arch, install Flatpak first with `sudo pacman -S flatpak`.
+            The first install also downloads the GNOME runtime from Flathub, which takes a minute.
 
             ### Android
             Download **`rolo-reminders.apk`** on your phone and open it. Android asks you to allow installs from your browser or file manager the first time.
 
             ### Linux without Flatpak
-            `rolo-reminders-linux-x64.tar.gz` is the plain app folder. Unpack it and run `rolo-reminders/rolo-reminders`.
+            `rolo-reminders-linux-x64.tar.gz` is the plain app folder. It needs GTK 3 and GStreamer (on Arch: `sudo pacman -S --needed gtk3 gst-plugins-base gst-plugins-good`). Unpack it and run `rolo-reminders/rolo-reminders`.
 
             See the [README](https://github.com/yarden2012/rolo/tree/main/rolo-reminders#readme) for the keyboard shortcut and pairing your phone.
