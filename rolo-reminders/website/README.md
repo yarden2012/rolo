@@ -28,9 +28,10 @@ These are written into `index.html`. Update them if the app changes:
 | Pairing | QR code or one-time code from Phones > Pair a phone (PC), Computers > Add a computer (phone), same Wi-Fi |
 | Network port | 47823, TCP and UDP (firewall note) |
 
-These match the app in `rolo-reminders/`. Both download buttons open the repo's releases searched
-for `reminders` (`releases?q=reminders`), since the repo also publishes pkgfind releases. GitHub's
-search matches whole words, so `q=reminders-v` finds nothing. Don't switch them to
-`releases/latest`: the pkgfind page uses that, and reminder releases are not marked latest.
+These match the app in `rolo-reminders/`. Every download button (`data-asset`) links straight to a
+file on the `reminders-v1.0.0` release, so a tap starts the download. On load, a small script asks the
+GitHub API for the newest `reminders-v*` release and swaps in its file links and version number, so a
+new release needs no edit here; the 1.0.0 links stay as the fallback. Don't use `releases/latest`:
+that's pkgfind's, and reminder releases are not marked latest.
 
 `img/` holds copies of the app screenshots from `rolo-reminders/flatpak/screenshots/`. Netlify only publishes this folder, so copy new screenshots here when they change.

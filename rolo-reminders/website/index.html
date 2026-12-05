@@ -252,10 +252,10 @@ footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12
       <h1>Say it once. <em>Get reminded</em> on time.</h1>
       <p class="lede">Type what to remember and when, in your own words, and the app sets the reminder. Start a timer on your PC with one keyboard shortcut, or set one from your phone and have it ring on your desktop.</p>
       <div class="ctas">
-        <a class="btn" href="#install" data-tab="linux">Get it for Linux</a>
-        <a class="btn ghost" href="#install" data-tab="android">Get it for Android</a>
+        <a class="btn" href="https://github.com/yarden2012/rolo/releases/download/reminders-v1.0.0/rolo-reminders.flatpak" data-asset="rolo-reminders.flatpak" data-tab="linux">Get it for Linux</a>
+        <a class="btn ghost" href="https://github.com/yarden2012/rolo/releases/download/reminders-v1.0.0/rolo-reminders.apk" data-asset="rolo-reminders.apk" data-tab="android">Get it for Android</a>
       </div>
-      <p class="platforms">Free, no account needed. Works on any Linux desktop with Flatpak.</p>
+      <p class="platforms">Version <span data-version>1.0.0</span>. Free, no account needed. Works on any Linux desktop with Flatpak.</p>
     </div>
 
     <figure class="stage" aria-label="The quick timer window that opens from the keyboard shortcut">
@@ -382,8 +382,8 @@ footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12
             <span class="n">2</span>
             <h3>Download the app</h3>
             <div class="body">
-              <p>Get <code>rolo-reminders.flatpak</code> from the newest Rolo Reminders release.</p>
-              <p><a class="btn" href="https://github.com/yarden2012/rolo/releases?q=reminders&amp;expanded=true">Download for Linux</a></p>
+              <p><a class="btn" href="https://github.com/yarden2012/rolo/releases/download/reminders-v1.0.0/rolo-reminders.flatpak" data-asset="rolo-reminders.flatpak">Download for Linux</a></p>
+              <p class="alt">This downloads <code>rolo-reminders.flatpak</code> (version <span data-version>1.0.0</span>). A plain <code>.tar.gz</code> build is on the <a href="https://github.com/yarden2012/rolo/releases/tag/reminders-v1.0.0" data-release>release page</a>.</p>
             </div>
           </li>
           <li>
@@ -418,8 +418,8 @@ footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12
             <span class="n">1</span>
             <h3>Download the APK</h3>
             <div class="body">
-              <p>Open this page on your phone and get <code>rolo-reminders.apk</code> from the newest Rolo Reminders release.</p>
-              <p><a class="btn" href="https://github.com/yarden2012/rolo/releases?q=reminders&amp;expanded=true">Download for Android</a></p>
+              <p>Open this page on your phone and tap the button. It downloads <code>rolo-reminders.apk</code> (version <span data-version>1.0.0</span>).</p>
+              <p><a class="btn" href="https://github.com/yarden2012/rolo/releases/download/reminders-v1.0.0/rolo-reminders.apk" data-asset="rolo-reminders.apk">Download for Android</a></p>
             </div>
           </li>
           <li>
@@ -508,9 +508,37 @@ footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12
       select(next.id.slice(4), true);
     });
   });
+  // Hero buttons start the download (the page stays put) and show the install steps
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.querySelectorAll("[data-tab]").forEach(function (a) {
-    a.addEventListener("click", function () { select(a.dataset.tab); });
+    a.addEventListener("click", function () {
+      select(a.dataset.tab);
+      document.getElementById("install").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+    });
   });
+
+  // Point download links at the newest reminders-v* release. The HTML has the
+  // 1.0.0 links as a fallback. Can't use releases/latest: that one is pkgfind's.
+  if (window.fetch) {
+    fetch("https://api.github.com/repos/yarden2012/rolo/releases?per_page=50")
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (list) {
+        var rel = (list || []).filter(function (x) {
+          return !x.draft && !x.prerelease && /^reminders-v/.test(x.tag_name);
+        }).sort(function (a, b) { return Date.parse(b.published_at) - Date.parse(a.published_at); })[0];
+        if (!rel) return;
+        var urls = {};
+        (rel.assets || []).forEach(function (f) { urls[f.name] = f.browser_download_url; });
+        document.querySelectorAll("[data-asset]").forEach(function (a) {
+          if (urls[a.dataset.asset]) a.href = urls[a.dataset.asset];
+        });
+        document.querySelectorAll("[data-version]").forEach(function (el) {
+          el.textContent = rel.tag_name.replace(/^reminders-v/, "");
+        });
+        document.querySelectorAll("[data-release]").forEach(function (a) { a.href = rel.html_url; });
+      })
+      .catch(function () {});
+  }
   // Show the Android steps first on Android phones
   if (/Android/i.test(navigator.userAgent)) select("android");
 
