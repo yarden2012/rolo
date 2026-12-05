@@ -27,7 +27,7 @@ Reminders, timers and alarms for Linux and Android. Your phone can set them on y
 ## Install
 
 Download the files from the newest
-[Rolo Reminders release](https://github.com/yarden2012/rolo/releases?q=reminders-v&expanded=true).
+[Rolo Reminders release](https://github.com/yarden2012/rolo/releases?q=reminders&expanded=true).
 
 ### Linux with Flatpak (Arch and other distros)
 
