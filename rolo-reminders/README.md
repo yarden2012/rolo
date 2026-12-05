@@ -207,6 +207,11 @@ git tag reminders-v1.0.0
 git push origin reminders-v1.0.0
 ```
 
+Or, on GitHub, open **Releases > Draft a new release**, type the new tag (for example
+`reminders-v1.0.1`) and publish it. Untick **Set as the latest release**, because the pkgfind page
+downloads from the repo's latest release. GitHub then builds the three files and adds them to the
+release.
+
 ### Signing the APK
 
 Android only installs an update over an app signed with the same key. Without a key, CI signs
